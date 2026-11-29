@@ -297,11 +297,16 @@ drawLabs();updateStats();
   let data=readStore("fmTeacherWorkspaceV1",{classes:[],tasks:[],notices:[],resources:[],reflection:""});data.notices=data.notices||[];data.resources=data.resources||[];
 
   const save=()=>safeStore("fmTeacherWorkspaceV1",data);
-  function draw(){const metric=teacher.querySelectorAll(".stat strong");if(metric.length>=4){metric[0].textContent=data.classes.length;metric[1].textContent="未登録";metric[2].textContent=data.tasks.length;metric[3].textContent=data.tasks.filter(x=>!x.done).length}teacher.querySelectorAll(".stat .statuspill").forEach(x=>x.textContent="LOCAL");$("fmClassList").innerHTML='<h3>登録クラス ('+data.classes.length+')</h3>'+(data.classes.map((x,i)=>'<div class="datarow"><b>'+esc(x.name)+'</b><button class="btn" data-classdel="'+i+'">削除</button></div>').join("")||'<p class="small">まだクラスはありません。</p>');$("fmTaskList").innerHTML='<h3>作成した課題 ('+data.tasks.length+')</h3>'+(data.tasks.map((x,i)=>'<div class="datarow"><div><b>'+esc(x.name)+'</b><small style="display:block">'+esc(x.date||"期限なし")+' · '+esc(x.goal)+'</small></div><button class="btn" data-taskdone="'+i+'">'+(x.done?"完了":"未完了")+'</button><button class="btn" data-taskdel="'+i+'">削除</button></div>').join("")||'<p class="small">まだ課題はありません。</p>')}
-    $("fmNoticeList").innerHTML='<h4>掲示一覧</h4>'+(data.notices.map((x,i)=>'<div class="datarow"><span>'+esc(x.text)+'</span><button class="btn" data-noticedel="'+i+'">削除</button></div>').join("")||'<p class="small">お知らせはありません。</p>');
-    $("fmResourceList").innerHTML='<h4>登録教材</h4>'+(data.resources.map((x,i)=>'<div class="datarow"><span>'+esc(x.name)+'<small style="display:block">'+esc(x.url)+'</small></span><button class="btn" data-resourcedel="'+i+'">削除</button></div>').join("")||'<p class="small">教材はありません。</p>');
-    $("fmReflection").value=data.reflection||"";
-
+  function draw(){
+   const metric=teacher.querySelectorAll(".stat strong");
+   if(metric.length>=4){metric[0].textContent=data.classes.length;metric[1].textContent="未登録";metric[2].textContent=data.tasks.length;metric[3].textContent=data.tasks.filter(x=>!x.done).length}
+   teacher.querySelectorAll(".stat .statuspill").forEach(x=>x.textContent="LOCAL");
+   $("fmClassList").innerHTML='<h3>登録クラス ('+data.classes.length+')</h3>'+(data.classes.map((x,i)=>'<div class="datarow"><b>'+esc(x.name)+'</b><button class="btn" data-classdel="'+i+'">削除</button></div>').join("")||'<p class="small">まだクラスはありません。</p>');
+   $("fmTaskList").innerHTML='<h3>作成した課題 ('+data.tasks.length+')</h3>'+(data.tasks.map((x,i)=>'<div class="datarow"><div><b>'+esc(x.name)+'</b><small style="display:block">'+esc(x.date||"期限なし")+' · '+esc(x.goal)+'</small></div><button class="btn" data-taskdone="'+i+'">'+(x.done?"完了":"未完了")+'</button><button class="btn" data-taskdel="'+i+'">削除</button></div>').join("")||'<p class="small">まだ課題はありません。</p>');
+   $("fmNoticeList").innerHTML='<h4>掲示一覧</h4>'+(data.notices.map((x,i)=>'<div class="datarow"><span>'+esc(x.text)+'</span><button class="btn" data-noticedel="'+i+'">削除</button></div>').join("")||'<p class="small">お知らせはありません。</p>');
+   $("fmResourceList").innerHTML='<h4>登録教材</h4>'+(data.resources.map((x,i)=>'<div class="datarow"><span>'+esc(x.name)+'<small style="display:block">'+esc(x.url)+'</small></span><button class="btn" data-resourcedel="'+i+'">削除</button></div>').join("")||'<p class="small">教材はありません。</p>');
+   if(document.activeElement!==$("fmReflection"))$("fmReflection").value=data.reflection||"";
+  }
   $("fmAddClass").onclick=()=>{const v=$("fmClassName").value.trim();if(!v)return alert("クラス名を入力してください。");if(data.classes.some(x=>x.name===v))return alert("同じ名前のクラスがあります。");data.classes.push({name:v});$("fmClassName").value="";save();draw()};
   $("fmAddNotice").onclick=()=>{const text=$("fmNoticeText").value.trim();if(!text)return alert("お知らせを入力してください。");data.notices.unshift({text});data.notices=data.notices.slice(0,50);$("fmNoticeText").value="";save();draw()};
   $("fmAddResource").onclick=()=>{const name=$("fmResourceName").value.trim(),url=$("fmResourceUrl").value.trim();if(!name||!url)return alert("教材名とURLを入力してください。");try{const u=new URL(url);if(u.protocol!=="https:"&&u.protocol!=="http:")throw 0}catch(e){return alert("http:// または https:// のURLを入力してください。")}data.resources.push({name,url});$("fmResourceName").value="";$("fmResourceUrl").value="";save();draw()};
