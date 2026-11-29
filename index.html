@@ -163,7 +163,29 @@ document.getElementById("hamb").onclick=()=>document.getElementById("sidebar").c
 function labCard(l,i,mini){return mini?'<button class="mini" data-lab="'+i+'"><span class="symbol">'+l[2]+'</span><b>'+l[0]+'</b><small>'+l[1]+'</small></button>':'<button class="labcard" data-lab="'+i+'"><span class="symbol">'+l[2]+'</span><h3>'+l[0]+'</h3><p>'+l[1]+'</p><small>学習項目 '+l[4].split(",").length+' · 詳細を見る →</small></button>'}
 function drawLabs(){document.getElementById("homeLabs").innerHTML=labs.slice(0,6).map((l,i)=>labCard(l,i,true)).join("");document.getElementById("allLabs").innerHTML=labs.map((l,i)=>labCard(l,i,false)).join("")}
 function openLab(i){let l=labs[i];document.getElementById("labDetailContent").innerHTML='<div class="detailhead"><div><div class="eyebrow">F.MUSIC 分野O · LEARNING AREA '+String(i+1).padStart(2,"0")+'</div><h2>'+l[0]+'</h2><p>'+l[1]+' — '+l[3]+'</p><span class="tag">全年齢対象</span><span class="tag">全レベル対応</span></div><div class="symbol">'+l[2]+'</div></div><div class="sectionhead"><div><div class="eyebrow">学習内容</div><h2>学習カリキュラム</h2></div><span class="statuspill">教材を順次拡充</span></div><div class="detailgrid">'+l[4].split(",").map((x,n)=>'<article class="module"><div class="moduleicon">'+["◈","♫","⌁","◎","▤","✧","◇"][n%7]+'</div><h4>'+String(n+1).padStart(2,"0")+' · '+x+'</h4><p>基礎知識・図解・例題・演習・振り返りで段階的に学習します。</p><span class="statuspill">レッスンひな形</span></article>').join("")+'</div><div class="sectionhead"><div><div class="eyebrow">学習の流れ</div><h2>学び方</h2></div></div><div class="toolgrid"><div class="feature"><h3>01・学ぶ</h3><p>解説・図・音声で理解する。</p></div><div class="feature"><h3>02・練習する</h3><p>選択問題・入力問題で練習する。</p></div><div class="feature"><h3>03・体験する</h3><p>演奏・創作・実践に応用する。</p></div><div class="feature"><h3>04・振り返る</h3><p>復習・弱点分析で定着させる。</p></div></div><p style="color:#929aa2;font-size:10px;margin-top:18px">※カリキュラム構成のプレビューです。各レッスンの詳細教材は順次追加します。</p>';go("labdetail")}
-document.addEventListener("click",e=>{let b=e.target.closest("[data-lab]");if(b)openLab(+b.dataset.lab)});
+document.addEventListener("click",e=>{let b=e.target.closest("[data-lab]");if(b)openLab(+b.dataset.lab)});document.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(!b||+b.dataset.lab!==1)return;const host=document.getElementById("labDetailContent");if(!host||document.getElementById("advancedTheoryGuide"))return;host.insertAdjacentHTML("beforeend",`
+<section class="panel section" id="advancedTheoryGuide">
+ <div class="eyebrow">ADVANCED THEORY CURRICULUM · L2–L5</div><h2>楽典・音楽理論 詳細カリキュラム</h2>
+ <p>用語を覚えるだけでなく、音程の算定、和音の構成、機能の判定、声部進行、転調の根拠を説明できることを目標にします。</p>
+ <div class="detailgrid">
+  <article class="module"><div class="moduleicon">Ⅰ</div><h4>01 · 音程と音階</h4><p>度数・完全系／長短系、異名同音、半音数、全音階、自然・和声・旋律的短音階、教会旋法。</p><b>到達課題</b><p>任意の音から指定音程を作り、音程名と半音数の両方で説明する。</p></article>
+  <article class="module"><div class="moduleicon">Ⅱ</div><h4>02 · 三和音・七の和音</h4><p>長・短・減・増三和音、属七・導七・半減七、転回形、数字付き低音の基礎。</p><b>到達課題</b><p>調と根音から構成音を導き、転回形を判定する。</p></article>
+  <article class="module"><div class="moduleicon">Ⅲ</div><h4>03 · 調性と機能和声</h4><p>主・下属・属機能、カデンツ、終止形、和音の代理、属調・下属調・平行調への転調。</p><b>到達課題</b><p>ローマ数字で和声を分析し、終止と転調の根拠を記述する。</p></article>
+  <article class="module"><div class="moduleicon">Ⅳ</div><h4>04 · 声部進行・禁則</h4><p>共通音、順次進行、導音・第7音の解決、平行5度・8度、隠伏5度、声部交差。</p><b>到達課題</b><p>4声体の配置を検討し、問題となる進行と修正案を説明する。</p></article>
+  <article class="module"><div class="moduleicon">Ⅴ</div><h4>05 · 借用和音・副属和音</h4><p>副属和音、借用和音、ナポリの六、増六の和音、転調と一時的 tonicization。</p><b>到達課題</b><p>和音の由来と解決先を示し、主調との関係を説明する。</p></article>
+  <article class="module"><div class="moduleicon">Ⅵ</div><h4>06 · 対位法・楽曲分析</h4><p>定旋律、第1〜第4種対位法、模倣、カノン、フーガ、ソナタ形式、ロンド、変奏。</p><b>到達課題</b><p>主題・動機・形式区分を根拠となる小節や音型とともに説明する。</p></article>
+ </div>
+ <div class="sectionhead"><h3>理論早見表</h3><span class="statuspill">基礎公式</span></div>
+ <div class="datarow"><b>長音階の音程配列</b><span>全・全・半・全・全・全・半</span></div>
+ <div class="datarow"><b>長三和音</b><span>根音＋長3度＋完全5度（4＋3半音）</span></div>
+ <div class="datarow"><b>短三和音</b><span>根音＋短3度＋完全5度（3＋4半音）</span></div>
+ <div class="datarow"><b>減三和音</b><span>根音＋短3度＋減5度（3＋3半音）</span></div>
+ <div class="datarow"><b>増三和音</b><span>根音＋長3度＋増5度（4＋4半音）</span></div>
+ <div class="datarow"><b>基本的な機能進行</b><span>T → S → D → T</span></div>
+ <div class="notice" style="margin-top:12px;padding:12px;border-radius:12px;background:#f4f0fc;color:#51476b">上級では「答え」だけでなく、音程計算・和音構成・声部進行・調性の根拠を言語化できることを評価します。</div>
+ <div class="row" style="margin-top:12px"><button class="btn primary" data-page="practice">和声・分析の応用問題へ →</button><a class="btn" href="certification.html" style="text-decoration:none">認定試験を受ける ↗</a></div>
+</section>`);
+});
 document.getElementById("labSearch").oninput=e=>{let q=e.target.value.toLowerCase();document.getElementById("allLabs").innerHTML=labs.map((l,i)=>({l,i})).filter(x=>x.l.join(" ").toLowerCase().includes(q)).map(x=>labCard(x.l,x.i,false)).join("")||"<p>該当するLabがありません。</p>"};
 document.getElementById("homeFeatures").innerHTML=features.map(f=>'<button class="feature" data-page="'+f[4]+'" style="text-align:left;color:white"><div class="fi">'+f[2]+'</div><h3>'+f[0]+'</h3><p>'+f[1]+'</p><small>'+f[3]+'　↗</small></button>').join("");
 document.getElementById("skillTree").innerHTML=labs.slice(0,6).map((l,i)=>'<div class="datarow"><b>'+l[2]+'　'+l[0]+'</b><span>未開始 · <button class="btn" data-lab="'+i+'">開く</button></span></div>').join("");
