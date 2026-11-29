@@ -13,10 +13,10 @@
 <div class="stats"><div class="stat"><small>公開中の試験</small><b id="statExams">—</b></div><div class="stat"><small>受験申込・受験履歴</small><b id="statApps">—</b></div><div class="stat"><small>合格した試験</small><b id="statPass">—</b></div><div class="stat"><small>発行した認定証</small><b id="statCerts">—</b></div></div>
 <nav class="tabs no-print"><button class="active" data-tab="catalog">試験を探す</button><button data-tab="applications">申込・受験履歴</button><button data-tab="certificates">認定証</button><button data-tab="admin">運営者・試験作成</button></nav>
 <main>
-<section id="catalog" class="tabview"><div class="sectionhead"><div><div class="eyebrow">EXAM DIRECTORY</div><h2>受験できる認定試験</h2></div><span class="pill">LEARNER</span></div><div class="panel section"><div class="row"><div class="field"><label>受験者名（認定証用）</label><input id="candidateName" maxlength="40" placeholder="氏名・ニックネーム"></div><div class="field"><label>試験を検索</label><input id="examSearch" placeholder="試験名・分野・レベル"></div><div class="field"><label>分野</label><select id="examFilter"><option value="">すべての分野</option><option>楽典・音楽理論</option><option>楽譜・譜読み</option><option>リズム・拍子</option><option>聴音・音感</option><option>楽器学</option><option>吹奏楽・合奏</option><option>音楽史</option><option>総合音楽</option></select></div></div></div><div id="examList" class="grid"></div></section>
+<section id="catalog" class="tabview"><div class="sectionhead"><div><div class="eyebrow">EXAM DIRECTORY</div><h2>受験できる認定試験</h2></div><span class="pill">LEARNER</span></div><div class="panel section"><div class="row"><div class="field"><label>受験者名（認定証用）</label><input id="candidateName" maxlength="40" placeholder="氏名・ニックネーム"></div><div class="field"><label>試験を検索</label><input id="examSearch" placeholder="試験名・分野・レベル"></div><div class="field"><label>分野</label><select id="examFilter"><option value="">すべての分野</option><option>楽典・音楽理論</option><option>楽譜・譜読み</option><option>リズム・拍子</option><option>聴音・音感</option><option>楽器学</option><option>吹奏楽・合奏</option><option>音楽史</option><option>総合音楽</option><option>和声・機能和声</option><option>楽曲分析</option><option>対位法・旋法</option></select></div></div></div><div id="examList" class="grid"></div></section>
 <section id="applications" class="tabview hidden"><div class="sectionhead"><h2>申込・受験履歴</h2><span class="pill lav">MY RECORD</span></div><div id="appList" class="grid"></div></section>
 <section id="certificates" class="tabview hidden"><div class="sectionhead"><h2>取得した認定証</h2><span class="pill">CERTIFICATE</span></div><div id="certList"></div></section>
-<section id="admin" class="tabview hidden"><div class="sectionhead"><h2>試験管理・新規作成</h2><span class="pill lav">ADMIN PREVIEW</span></div><div class="notice">現在はこのブラウザ内に保存する試作版です。公開運用時の本人確認・権限管理・申込決済・不正受験対策・公式な証明性にはサーバー側の認証とデータベースが必要です。</div><div class="panel admin section"><h3>新しい認定試験を登録</h3><div class="row"><div class="field"><label>試験名</label><input id="newTitle" placeholder="例：F.music 楽典基礎認定"></div><div class="field"><label>分野</label><select id="newCategory"><option>楽典・音楽理論</option><option>楽譜・譜読み</option><option>リズム・拍子</option><option>聴音・音感</option><option>楽器学</option><option>吹奏楽・合奏</option><option>音楽史</option><option>総合音楽</option></select></div></div><div class="row"><div class="field"><label>級・レベル</label><select id="newLevel"><option>入門</option><option>初級</option><option>中級</option><option>上級</option><option>専門</option></select></div><div class="field"><label>合格基準（%）</label><input id="newPass" type="number" min="1" max="100" value="70"></div><div class="field"><label>制限時間（分）</label><input id="newTime" type="number" min="1" max="180" value="10"></div></div><div class="field"><label>問題データ（JSON形式・4択）</label><textarea id="newQuestions">[
+<section id="admin" class="tabview hidden"><div class="sectionhead"><h2>試験管理・新規作成</h2><span class="pill lav">ADMIN PREVIEW</span></div><div class="notice">現在はこのブラウザ内に保存する試作版です。公開運用時の本人確認・権限管理・申込決済・不正受験対策・公式な証明性にはサーバー側の認証とデータベースが必要です。</div><div class="panel admin section"><h3>新しい認定試験を登録</h3><div class="row"><div class="field"><label>試験名</label><input id="newTitle" placeholder="例：F.music 楽典基礎認定"></div><div class="field"><label>分野</label><select id="newCategory"><option>楽典・音楽理論</option><option>楽譜・譜読み</option><option>リズム・拍子</option><option>聴音・音感</option><option>楽器学</option><option>吹奏楽・合奏</option><option>音楽史</option><option>総合音楽</option><option>和声・機能和声</option><option>楽曲分析</option><option>対位法・旋法</option></select></div></div><div class="row"><div class="field"><label>級・レベル</label><select id="newLevel"><option>入門</option><option>初級</option><option>中級</option><option>上級</option><option>専門</option></select></div><div class="field"><label>合格基準（%）</label><input id="newPass" type="number" min="1" max="100" value="70"></div><div class="field"><label>制限時間（分）</label><input id="newTime" type="number" min="1" max="180" value="10"></div></div><div class="field"><label>問題データ（JSON形式・4択）</label><textarea id="newQuestions">[
  {"q":"五線譜は何本の線でできていますか？","choices":["4本","5本","6本","7本"],"answer":1,"explain":"五線譜は5本の線で構成されます。"},
  {"q":"ト音記号が示す音はどれですか？","choices":["G","C","F","A"],"answer":0,"explain":"ト音記号はG音の位置を示します。"},
  {"q":"4分音符2つ分の長さは？","choices":["全音符","2分音符","8分音符","付点4分音符"],"answer":1,"explain":"4分音符2つ分は2分音符です。"}
@@ -28,6 +28,47 @@
 const KEY="fmusic-cert-v1";
 const seed=[{id:"fm-basic-01",title:"F.music 楽典基礎認定",category:"楽典・音楽理論",level:"入門",pass:70,time:10,active:true,questions:[{q:"五線譜は何本の線でできていますか？",choices:["4本","5本","6本","7本"],answer:1,explain:"五線譜は5本の線で構成されます。"}, {q:"ト音記号が示す音はどれですか？",choices:["G","C","F","A"],answer:0,explain:"ト音記号はG音の位置を示します。"}, {q:"4分音符2つ分の長さは？",choices:["全音符","2分音符","8分音符","付点4分音符"],answer:1,explain:"4分音符2つ分は2分音符です。"}, {q:"ハ長調の調号は？",choices:["♯1つ","♭1つ","なし","♯2つ"],answer:2,explain:"ハ長調の調号はありません。"}]}, {id:"fm-rhythm-01",title:"F.music リズム読解認定",category:"リズム・拍子",level:"初級",pass:70,time:8,active:true,questions:[{q:"4分音符は8分音符何個分ですか？",choices:["1個","2個","3個","4個"],answer:1,explain:"4分音符は8分音符2つ分です。"}, {q:"3/4拍子の1小節は何拍ですか？",choices:["2拍","3拍","4拍","6拍"],answer:1,explain:"3/4拍子は4分音符3拍分です。"}, {q:"付点音符の長さは元の何倍ですか？",choices:["1/2倍","1.25倍","1.5倍","2倍"],answer:2,explain:"付点は元の音価の半分を加えます。"}]}];
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||{exams:seed,apps:[],certs:[]}}catch(e){db={exams:seed,apps:[],certs:[]}}db.exams=db.exams||seed;db.apps=db.apps||[];db.certs=db.certs||[];
+/* Curated advanced music-theory certification examinations */
+const advancedExams=[
+{id:"fm-harmony-l3-2026",title:"F.music 和声・機能和声認定",category:"和声・機能和声",level:"中級 L3",pass:75,time:25,active:true,questions:[
+{q:"ハ長調で属七の和音を根音位置で記すと、正しい構成音はどれ？",choices:["G–B–D–F","G–B♭–D–F","G–B–D♭–F","G–A–D–F"],answer:0,explain:"ハ長調のV7はG–B–D–F。導音Bと和音第7音Fがトライトーンを作り、主和音へ解決する力を持ちます。"},
+{q:"ハ長調におけるⅡ7の構成音として正しいものは？",choices:["D–F–A–C","D–F♯–A–C","D–F–A♭–C","D–G–B–D"],answer:0,explain:"音階上のⅡ7はD–F–A–C。一般に前属機能としてVへ進むことが多い和音です。"},
+{q:"属七和音の第3転回形で最低音となる音は？",choices:["根音","第3音","第5音","第7音"],answer:3,explain:"第3転回形は第7音を最低音に置きます。属七の第7音は通常、順次下行して解決します。"},
+{q:"ハ長調のナポリの六の和音として正しいものは？",choices:["D♭–F–A♭（Fを最低音）","A♭–C–E♭","F–A–C","B–D–F"],answer:0,explain:"ナポリの六は♭Ⅱの第一転回形。ハ長調ではD♭ major/F、すなわちF–A♭–D♭です。"},
+{q:"ホ短調の属三和音を和声的短音階に基づいて構成すると？",choices:["B–D–F♯","B–D♯–F♯","B♭–D–F","A–C–E"],answer:1,explain:"ホ短調では導音D♯を用いるため、属三和音はB–D♯–F♯となります。"},
+{q:"ハ長調でⅣの和音の第2転回形を示す最低音は？",choices:["F","A","C","E"],answer:2,explain:"ⅣはF–A–C。第2転回形では第5音Cが最低音となります。"},
+{q:"属七和音の第7音の標準的な解決として最も適切なのは？",choices:["上行して主音へ","下行して順次進行","完全5度上へ跳躍","同音を保続"],answer:1,explain:"和音第7音は通常、順次下行します。声部進行では導音の上行解決との組み合わせも確認します。"},
+{q:"ハ長調からト長調への転調を明確にする典型的な手がかりは？",choices:["ト長調の導音F♯を含むD7とGへの終止","ハ長調のCを反復","音量を弱くする","拍子を3/4にする"],answer:0,explain:"D7（D–F♯–A–C）はト長調の属七。F♯の導音性とGへの終止が新しい調を確立します。"},
+{q:"ハ長調におけるⅥの和音Amが主和音Cの代理となり得る理由は？",choices:["CとEの2音を共有するため","全音が異なるため","必ず属音を根音とするため","導音を含むため"],answer:0,explain:"C major（C–E–G）とA minor（A–C–E）はC・Eを共有し、共通音による滑らかな接続が可能です。"},
+{q:"和声的短音階で第7音を半音上げる主な目的は？",choices:["導音を作り属和音の機能を強める","音階を全音音階にする","下属音をなくす","平行調を変更する"],answer:0,explain:"第7音を半音上げて主音との半音関係を作ることで導音となり、属和音から主和音への指向性が強まります。"}
+]},
+{id:"fm-analysis-l4-2026",title:"F.music 楽曲分析・形式認定",category:"楽曲分析",level:"上級 L4",pass:80,time:30,active:true,questions:[
+{q:"ソナタ形式の提示部で一般的に生じる構成は？",choices:["主題群の提示と調的対比","主題の断片化だけ","再現部とコーダのみ","自由な即興のみ"],answer:0,explain:"提示部は第1主題群・推移・第2主題群などを通じ、主調と属調等の調的対比を示すのが典型です。"},
+{q:"古典派の長調ソナタ形式の再現部で、通常第2主題群はどの調で現れる？",choices:["属調","下属調","主調","平行短調のみ"],answer:2,explain:"再現部では第2主題群も主調に置かれ、提示部の調的対立が解消されるのが基本です。"},
+{q:"展開部の特徴として最も適切なのは？",choices:["動機の断片化・転調・素材の組み替え","主題を原形のまま一度だけ演奏","必ず主調の主和音で終始","新しい楽器を追加することだけ"],answer:0,explain:"展開部は提示された素材を分解・変形し、転調やシークエンスなどで緊張を高めます。"},
+{q:"ロンド形式を示す典型的な配列は？",choices:["ABACA","AABB","ABCDEF","AAのみ"],answer:0,explain:"主題Aが異なるエピソードB・Cを挟んで回帰する構造がロンド形式の基本例です。"},
+{q:"フーガのストレッタとは何を指す？",choices:["主題の応答が終わる前に別声部が主題を開始する重複","主題を2倍の長さにする","全声部が同時に休止する","主題を逆行させる"],answer:0,explain:"ストレッタは主題の入りが時間的に重なる技法で、終結部などの緊張を高めます。"},
+{q:"ペダルポイントの説明として正しいものは？",choices:["一定音を保持・反復し、その上で和声が変化する","旋律を常に半音階で上行させる","全声部を同じリズムにする","拍子を途中で変更する"],answer:0,explain:"ペダルポイントは低音などに同一音を持続・反復させ、上声の和声変化との緊張を生みます。"},
+{q:"主題の音程関係を保ったまま別の高さへ移す操作は？",choices:["移調","反行","拡大","縮小"],answer:0,explain:"移調は動機や主題全体を別の音高へ移し、音程関係を保つ操作です。"},
+{q:"変奏曲形式の分析で最も重要な観点は？",choices:["主題の同一性と各変奏での変化の両方","全変奏のテンポが同じかだけ","楽器編成の数だけ","調号の数だけ"],answer:0,explain:"主題の和声・構造・旋律的特徴のうち何が保持され、リズム・装飾・テクスチュア等がどう変化するかを追います。"},
+{q:"正格終止の基本的な和音進行は？",choices:["V–I","I–IV","ii–IV","vi–ii"],answer:0,explain:"属和音から主和音へのV–Iが正格終止の基本です。声部配置や旋律終止音も合わせて判定します。"},
+{q:"楽曲分析で「動機労作」と呼ばれる考え方に最も近いものは？",choices:["短い素材を反復・変形・組み替えて全体を構成する","主題を一切変えず繰り返す","音色だけを変える","演奏者の人数を増やす"],answer:0,explain:"動機労作は短い動機を反復・変形・結合し、楽曲の統一性と展開を生み出す作曲技法です。"}
+]},
+{id:"fm-counterpoint-l5-2026",title:"F.music 対位法・旋法・フーガ認定",category:"対位法・旋法",level:"専門 L5",pass:80,time:35,active:true,questions:[
+{q:"ドリア旋法の特徴を最も適切に表すものは？",choices:["短3度と長6度","長3度と短6度","短2度と短6度","増4度と長7度"],answer:0,explain:"ドリア旋法は短3度を持つ一方、第6音が自然短音階より高い長6度となる点が特徴です。"},
+{q:"リディア旋法の特徴音は？",choices:["♭2","♯4","♭6","♭7"],answer:1,explain:"リディア旋法は長音階の第4音を半音上げた♯4を特徴音とします。"},
+{q:"ミクソリディア旋法を長音階と比較した特徴は？",choices:["第7音が半音低い","第3音が半音低い","第4音が半音高い","第2音が半音低い"],answer:0,explain:"ミクソリディアは長音階の第7音を半音下げた音階です。"},
+{q:"厳格対位法の第1種で基本となる音符の対応は？",choices:["定旋律1音に対旋律1音","定旋律1音に対旋律2音","定旋律1音に対旋律4音","自由な装飾のみ"],answer:0,explain:"第1種対位法は1対1。各拍で協和音程を基本とし、旋律線の独立性を保ちます。"},
+{q:"平行5度・平行8度が避けられる主な理由は？",choices:["声部の独立性が損なわれやすい","音量が大きくなる","調号が変わる","音域が必ず狭くなる"],answer:0,explain:"同じ完全協和音程が連続すると声部が一体化して聞こえやすく、独立した旋律線が弱まります。"},
+{q:"フーガで主題の音価を比例的に長くする技法は？",choices:["拡大","縮小","反行","逆行"],answer:0,explain:"拡大は主題の音価を長くする変形。反対に短くする技法は縮小です。"},
+{q:"主題の上行音程を下行に、下行音程を上行に変える技法は？",choices:["反行","逆行","拡大","移調"],answer:0,explain:"反行は音程の方向を反転させます。逆行は音の時間的な順序を逆にする操作です。"},
+{q:"フーガの応答で、主題の音程関係を保ち属調へ移すものは？",choices:["正応答","変応答","ストレッタ","保続"],answer:0,explain:"正応答は主題の音程関係を保ったまま属調へ移す応答です。変応答では調性を保つため音程を調整します。"},
+{q:"和声的短音階の第7音を上げる理由は？",choices:["主音への導音を形成するため","第6音をなくすため","属音を主音に変えるため","旋法を長調にするため"],answer:0,explain:"第7音を半音上げると主音との半音関係が生まれ、導音として機能します。"},
+{q:"対位法的な声部を設計する際、最も重視すべき要素は？",choices:["声部ごとの歌いやすさ・独立性・音域","全声部を同一音域に固定","全声部を同じリズムに統一","不協和音をすべて排除"],answer:0,explain:"自然な旋律線、声部の独立性、音域、協和・不協和の扱いを総合的に考えます。"}
+]}
+];
+for(const exam of advancedExams){if(!db.exams.some(x=>x.id===exam.id))db.exams.push(exam);}
+
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function tab(id){document.querySelectorAll(".tabview").forEach(x=>x.classList.toggle("hidden",x.id!==id));document.getElementById("taking").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab(b.dataset.tab);render()});
