@@ -361,6 +361,26 @@ drawLabs();updateStats();
  const input=document.getElementById("librarySearch");if(input){input.oninput=e=>render(e.target.value);render(input.value)}else render();
 })();
 
+
+/* User-facing environment diagnostics */
+(()=>{
+ const settings=document.getElementById("settings");if(!settings||document.getElementById("fmDiagnostics"))return;
+ const box=document.createElement("section");box.id="fmDiagnostics";box.className="panel section";box.innerHTML='<div class="eyebrow">SYSTEM CHECK</div><h3>動作環境チェック</h3><p class="small">ブラウザ内の基本機能を確認します。外部サービスやサーバーの稼働状態を検証するものではありません。</p><button class="btn primary" id="fmRunDiagnostics">診断を実行</button><div id="fmDiagnosticResults" aria-live="polite"></div>';
+ settings.appendChild(box);
+ document.getElementById("fmRunDiagnostics").onclick=()=>{
+  const checks=[];let storage=false;try{localStorage.setItem("fm-test","1");storage=localStorage.getItem("fm-test")==="1";localStorage.removeItem("fm-test")}catch(e){}
+  checks.push(["端末内保存",storage,"localStorageの読み書き"]);
+  checks.push(["音声再生API",!!(window.AudioContext||window.webkitAudioContext),"Web Audio API"]);
+  checks.push(["12学習分野",Array.isArray(labs)&&labs.length===12,"分野データ"]);
+  checks.push(["練習問題",!!quizData&&Object.keys(quizData).length>=7,"メイン練習問題データ"]);
+  checks.push(["聴音トレーニング",!!document.getElementById("fmEarChoices"),"音程・和音演習UI"]);
+  checks.push(["教師ワークスペース",!!document.getElementById("fmTeacherWorkspace"),"ローカルクラス・課題管理"]);
+  checks.push(["メロディ書き出し",!!document.getElementById("fmExportXml"),"MusicXML出力UI"]);
+  checks.push(["バックアップ",!!document.getElementById("fmExportAll"),"学習データバックアップ"]);
+  document.getElementById("fmDiagnosticResults").innerHTML='<div class="datarow"><b>確認結果</b><span>'+checks.filter(x=>x[1]).length+' / '+checks.length+' 項目</span></div>'+checks.map(x=>'<div class="datarow"><b>'+ (x[1]?'✓ ':'! ')+x[0]+'</b><span>'+x[2]+'</span></div>').join("")+'<p class="small">この診断はブラウザ内の基本チェックです。iPhone・iPad・PCでの実操作、音の聞こえ方、印刷、公開後のページ反映は別途確認してください。</p>';
+ };
+})();
+
 </script>
 <style id="fm-button-design-v2">
 /* F.music labo — black base / restrained pastel accents / unified controls */
