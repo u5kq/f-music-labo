@@ -156,7 +156,7 @@ rhythm:[["4分音符は8分音符何個分？",["1個","2個","3個","4個"],1,"
 instrument:[["フルートが属する楽器群は？",["金管楽器","木管楽器","弦楽器","打楽器"],1,"フルートは木管楽器に分類されます。"],["トランペットの発音体は？",["リード","唇の振動","弦","膜"],1,"唇を振動させ、マウスピースを通じて発音します。"],["ティンパニは何楽器？",["鍵盤打楽器","膜鳴打楽器","弦楽器","木管楽器"],1,"ティンパニは膜を張った打楽器です。"]]};
 let progress={xp:0,lessons:0,goal:"",journal:"",history:[]};try{progress=Object.assign(progress,JSON.parse(localStorage.getItem("fmusic-v2"))||{})}catch(e){}
 function persist(){localStorage.setItem("fmusic-v2",JSON.stringify(progress));updateStats()}
-function updateStats(){["lessonCount","myLessons"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=progress.lessons});["xpCount","myXp"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=id==="xpCount"?progress.xp+" XP":progress.xp});["levelCount","myLevel"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=progress.xp>=500?"L2":progress.xp>=100?"L1":"L0"});let pct=Math.min(100,progress.xp%100);let bar=document.getElementById("homeProgress");if(bar)bar.style.width=pct+"%";let pt=document.getElementById("progressText");if(pt)pt.textContent=progress.lessons?progress.lessons+"レッスン完了。次のテーマにも挑戦してみましょう。":"まずは1つのレッスンから始めましょう。";let g=document.getElementById("goalView");if(g)g.textContent=progress.goal?"設定済み":"—";let gt=document.getElementById("goalText");if(gt)gt.textContent=progress.goal||"未設定";let gi=document.getElementById("goalInput");if(gi)gi.value=progress.goal;let ji=document.getElementById("journalInput");if(ji)ji.value=progress.journal;let h=document.getElementById("history");if(h)h.innerHTML=progress.history.length?progress.history.slice().reverse().map(x=>'<div class="datarow"><b>'+x+'</b><span>学習記録</span></div>').join(""):"<p>学習を始めると、ここに記録が表示されます。</p>"}
+function updateStats(){["lessonCount","myLessons"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=progress.lessons});["xpCount","myXp"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=id==="xpCount"?progress.xp+" XP":progress.xp});["levelCount","myLevel"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=progress.xp>=3500?"L5":progress.xp>=2000?"L4":progress.xp>=1000?"L3":progress.xp>=500?"L2":progress.xp>=100?"L1":"L0"});let pct=Math.min(100,progress.xp%100);let bar=document.getElementById("homeProgress");if(bar)bar.style.width=pct+"%";let pt=document.getElementById("progressText");if(pt)pt.textContent=progress.lessons?progress.lessons+"レッスン完了。次のテーマにも挑戦してみましょう。":"まずは1つのレッスンから始めましょう。";let g=document.getElementById("goalView");if(g)g.textContent=progress.goal?"設定済み":"—";let gt=document.getElementById("goalText");if(gt)gt.textContent=progress.goal||"未設定";let gi=document.getElementById("goalInput");if(gi)gi.value=progress.goal;let ji=document.getElementById("journalInput");if(ji)ji.value=progress.journal;let h=document.getElementById("history");if(h)h.innerHTML=progress.history.length?progress.history.slice().reverse().map(x=>'<div class="datarow"><b>'+x+'</b><span>学習記録</span></div>').join(""):"<p>学習を始めると、ここに記録が表示されます。</p>"}
 function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("sidebar").classList.remove("open");window.scrollTo(0,0)}
 document.addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page);let m=e.target.closest("[data-modal]");if(m)document.getElementById(m.dataset.modal).classList.add("open");if(e.target.matches("[data-close]"))e.target.closest(".modal").classList.remove("open")});
 document.getElementById("hamb").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
@@ -255,7 +255,7 @@ const practicePanel=document.createElement("section");
 practicePanel.className="panel section";
 practicePanel.innerHTML='<div class="sectionhead"><div><div class="eyebrow">MASTERY TRACKER</div><h3>分野別の理解度</h3></div><span class="statuspill">端末内に保存</span></div><div id="fmSkillStats" class="toolgrid"></div><p class="small">正誤履歴をもとにした参考値です。理解度は問題数が増えるほど安定します。</p><div class="row" style="margin-top:10px"><button class="btn soft" id="fmDailyChallenge">今日の応用問題</button><button class="btn" data-page="cert">認定試験へ進む ↗</button></div>';
 document.querySelector("#practice .quizbox").after(practicePanel);
-function drawSkillStats(){const names={score:"譜読み・楽典",theory:"音楽理論",rhythm:"リズム",instrument:"楽器",...theoryMeta};document.getElementById("fmSkillStats").innerHTML=Object.keys(names).map(k=>{let v=progress.skillStats[k]||{right:0,total:0};let pct=v.total?Math.round(v.right/v.total*100):0;return '<div class="feature"><b>'+names[k]+'</b><div class="progress"><span style="width:'+pct+'%"></span></div><small>'+ (v.total?pct+'% · '+v.right+'/'+v.total+' 正解':'未記録')+'</small></div>'}).join("")}
+function drawSkillStats(){const names={score:"譜読み・楽典",notation:"楽譜・譜読み",theory:"音楽理論",rhythm:"リズム・拍子",instrument:"楽器学",ear:"聴音・音感",ensemble:"吹奏楽・合奏",performance:"演奏技術",composition:"作曲・編曲",history:"音楽史",musicology:"専門音楽学",kids:"子ども音楽",digital:"音楽テクノロジー",...theoryMeta};document.getElementById("fmSkillStats").innerHTML=Object.keys(names).map(k=>{let v=progress.skillStats[k]||{right:0,total:0};let pct=v.total?Math.round(v.right/v.total*100):0;return '<div class="feature"><b>'+names[k]+'</b><div class="progress"><span style="width:'+pct+'%"></span></div><small>'+ (v.total?pct+'% · '+v.right+'/'+v.total+' 正解':'未記録')+'</small></div>'}).join("")}
 const oldAnswerHandler=document.getElementById("answerList").onclick;
 document.getElementById("answerList").onclick=e=>{const b=e.target.closest("[data-answer]");if(!b||answered)return;const q=quizData[quizType][qi%quizData[quizType].length],chosen=+b.dataset.answer;oldAnswerHandler(e);const st=progress.skillStats[quizType]||(progress.skillStats[quizType]={right:0,total:0});st.total++;if(chosen===q[2])st.right++;progress.history=progress.history.slice(-100);persist();drawSkillStats()};
 document.getElementById("fmDailyChallenge").onclick=()=>{const pool=["harmony","analysis","counterpoint"];quizType=pool[Math.floor(Math.random()*pool.length)];qi=Math.floor(Math.random()*quizData[quizType].length);document.querySelectorAll("[data-quiz]").forEach(x=>x.classList.toggle("active",x.dataset.quiz===quizType));showQuestion();document.getElementById("quizMeta").textContent="TODAY'S CHALLENGE · "+theoryMeta[quizType]};
@@ -326,6 +326,38 @@ drawLabs();updateStats();
  const labClick=document.addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(!b)return;const i=Number(b.dataset.lab);const host=$("labDetailContent");if(!host)return;const old=host.querySelector("#fmTextbookLink");if(old)old.remove();const link=document.createElement("div");link.id="fmTextbookLink";link.className="panel";link.style.marginTop="14px";link.innerHTML='<b>この分野の教科書</b><p>専用テキスト・章別解説・確認問題で学習を深めます。</p><a class="btn primary" href="textbook.html?subject='+encodeURIComponent(bookMap[i]||"notation")+'" style="display:inline-flex;text-decoration:none">教科書と問題集を開く ↗</a>';host.appendChild(link)});
  // 7. Safe visible keyboard controls and storage status
  const status=document.querySelector(".sidebottom");if(status){const small=document.createElement("div");small.style.cssText="font-size:10px;color:#78828a;margin-top:8px";small.textContent="学習データはこの端末のブラウザに保存";status.appendChild(small)}
+})();
+
+
+/* Searchable original music knowledge library */
+(()=>{
+ const host=document.getElementById("libraryGrid");if(!host||document.getElementById("fmLibraryDetail"))return;
+ const entries=[
+ ["音程","楽典","2つの音の高さの隔たりを、度数と音程の種類で表す概念。","まず音名を数えて度数を決め、その後に半音数と完全系・長短系・増減系を確認する。異名同音でも綴りが違えば音程名が変わる。"],
+ ["長音階","音階","全・全・半・全・全・全・半の順に並ぶ7音の音階。","主音を中心に音程配列を作る。ハ長調ならC D E F G A B C。"],
+ ["自然短音階","音階","主音から全・半・全・全・半・全・全の配列を持つ短音階。","和声短音階では第7音を上げ、旋律短音階では上行形で第6・第7音を上げる慣習がある。"],
+ ["三和音","和声","根音の上に3度ずつ音を重ねた3音の和音。","長・短・減・増の品質は、根音からの3度と5度の関係で判定する。"],
+ ["属七和音","和声","属音上に作られる、長三和音に短7度を加えた四和音。","導音と和音第7音の解決方向を確認し、主和音への進行を分析する。"],
+ ["カデンツ","和声","和声進行によってフレーズや楽曲に終止感を与える仕組み。","完全終止、半終止、偽終止、変格終止などを区別し、旋律と低音も合わせて読む。"],
+ ["転調","和声","楽曲の調的中心が別の調へ移ること。","臨時記号だけで断定せず、導音・属和音・終止・持続性など複数の根拠を確認する。"],
+ ["シンコペーション","リズム","通常の拍節上の強弱をずらし、弱い位置や拍の裏を強調する技法。","アクセント位置とタイによる持続を確認し、拍を保ったまま感じ取る。"],
+ ["ポリリズム","リズム","異なる拍の分割やリズム周期を同時に重ねる技法。","3対2などでは共通の時間枠を見つけ、各声部の周期を整理する。"],
+ ["倍音","音響","基音に対して整数倍の周波数を持つ成分。","倍音構成や強さの違いが音色の違いに関係する。"],
+ ["平均律","音律","オクターブを等しい比率で分割する音律。","12平均律では隣り合う半音の周波数比が等しく、異名同音を同じ高さとして扱う。"],
+ ["相対音感","聴音","基準音との関係から音程や旋律を把握する能力。","基準音を保ち、音程を歌う・弾く・聴き比べる練習を行う。"],
+ ["対位法","作曲","独立性のある複数の旋律を組み合わせる作曲技法・理論。","旋律の自然さ、協和・不協和の扱い、声部の独立性と全体の響きを検討する。"],
+ ["フーガ","形式","主題が複数の声部に模倣され、対位法的に展開する楽曲形式。","提示部・エピソード・ストレットなどを主題の出現と関係から分析する。"],
+ ["ソナタ形式","形式","提示部・展開部・再現部を基本とする楽曲構成。","調性計画、主題の対比、動機の変形、再現部での調的処理を確認する。"],
+ ["ロンド形式","形式","主題が異なるエピソードを挟みながら回帰する形式。","A-B-A-C-Aなど、主題の回帰とエピソードの対比を追う。"],
+ ["スタッカート","演奏記号","音を短く区切って演奏することを示す記号。","音価を機械的に一定割合で短くするだけでなく、テンポ・様式・楽器で実際の長さを調整する。"],
+ ["クレッシェンド","演奏記号","音量を徐々に大きくする指示。","フレーズの方向や頂点を考え、単に音量だけを急増させない。"],
+ ["MIDI","音楽技術","音符、演奏タイミング、ベロシティなどの演奏イベントを扱う規格。","MIDIデータ自体は録音済み音声ではない。音色は再生する音源に依存する。"],
+ ["MusicXML","音楽技術","楽譜の構造情報をソフト間で交換するための形式。","音高、音価、拍子、声部などを記述できる。対応範囲はソフトによって異なる。"]
+ ];
+ const detail=document.createElement("section");detail.id="fmLibraryDetail";detail.className="panel";detail.style.marginTop="14px";detail.innerHTML='<h3>用語を選ぶと解説が表示されます</h3><p class="small">全20項目を検索できます。</p>';host.after(detail);
+ function render(q=""){const list=entries.filter(x=>x.join(" ").toLowerCase().includes(q.toLowerCase()));host.innerHTML=list.map((x,i)=>'<button class="librarycard" data-knowledge="'+entries.indexOf(x)+'" style="text-align:left;width:100%;color:inherit"><div class="symbol">♫</div><h3>'+esc(x[0])+'</h3><p>'+esc(x[2])+'</p><span class="statuspill">'+esc(x[1])+' · 解説を読む</span></button>').join("")||'<p>該当する用語はありません。</p>'}
+ host.addEventListener("click",e=>{const b=e.target.closest("[data-knowledge]");if(!b)return;const x=entries[+b.dataset.knowledge];detail.innerHTML='<div class="eyebrow">'+esc(x[1])+' · F.MUSIC KNOWLEDGE</div><h2>'+esc(x[0])+'</h2><p>'+esc(x[2])+'</p><div class="notice" style="padding:14px;border-radius:12px;background:#eef0f3">'+esc(x[3])+'</div>'});
+ const input=document.getElementById("librarySearch");if(input){input.oninput=e=>render(e.target.value);render(input.value)}else render();
 })();
 
 </script>
