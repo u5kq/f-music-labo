@@ -112,7 +112,7 @@ body:not(.entered) .sidebar,body:not(.entered) .main{display:none!important}
 <div class="navlabel">創作・探究</div><button data-page="score"><span class="ni">𝄞</span>楽譜スタジオ</button><button data-page="ear"><span class="ni">◖</span>聴音トレーニング</button><button data-page="ensemble"><span class="ni">♬</span>合奏ラボ</button><button data-page="studio"><span class="ni">✎</span>音楽づくり</button><button data-page="library"><span class="ni">▤</span>音楽図書館</button>
 <div class="navlabel">成長・記録</div><button data-page="cert"><span class="ni">◇</span>資格・試験</button><button data-page="teacher"><span class="ni">▦</span>先生向けページ</button><button data-page="mymusic"><span class="ni">◷</span>マイミュージック</button><button data-page="ai"><span class="ni">✧</span>学習サポート</button>
 </nav><div class="sidebottom">◉　お試し利用<br><span style="color:#78828a;font-size:10px">ゲストモード · ローカル保存</span><div style="margin-top:10px"><button class="btn" data-page="settings">⚙ 設定</button></div></div></aside>
-<main class="main"><header class="topbar"><div><button class="hamb" id="hamb">☰</button>　FIRIO.　/　<strong>F.music labo</strong></div><div class="topright"><span class="status">● システム試作版</span><button class="avatar" data-page="settings">G</button></div></header>
+<main class="main"><header class="topbar"><div><button class="hamb" id="hamb" type="button" aria-label="メニューを開閉" aria-controls="sidebar" aria-expanded="false">☰</button>　FIRIO.　/　<strong>F.music labo</strong></div><div class="topright"><span class="status">● システム試作版</span><button class="avatar" data-page="settings">G</button></div></header>
 <section class="page active" id="home"><div class="hero"><div><div class="eyebrow">音楽を知り、学び、奏でる。</div><h1>音楽を、もっと深く。<br><em>もっと自由に。</em></h1><p>知ることから、奏でること、創ることまで。<br>すべての人のための音楽学習プラットフォーム。</p></div><div class="heroart">𝄞</div></div><div class="actions"><button class="btn primary" data-page="learning">学習をはじめる ↗</button><button class="btn" data-page="practice">練習室 →</button><button class="btn soft" data-page="path">学習マップを見る</button></div>
 <div class="sectionhead"><div><div class="eyebrow">YOUR 全体メニュー</div><h2>学習ダッシュボード</h2></div><span class="tag">お試し利用</span></div><div class="stats"><article class="stat"><small>完了レッスン</small><strong id="lessonCount">0</strong><span class="trend">学びの積み重ね</span></article><article class="stat"><small>獲得経験値</small><strong id="xpCount">0 XP</strong><span class="trend">学習経験値</span></article><article class="stat"><small>現在のレベル</small><strong id="levelCount">L0</strong><span class="trend">学習スタート</span></article><article class="stat"><small>学習分野</small><strong>12</strong><span class="trend">全12分野</span></article></div>
 <div class="layout2"><section class="panel"><div class="sectionhead"><div><div class="eyebrow">分野を探す</div><h2>12 学習分野</h2></div><button class="btn" data-page="learning">すべて見る ↗</button></div><div class="labmini" id="homeLabs"></div></section><section class="panel"><div class="eyebrow">学習を続ける</div><h3>今日のおすすめ</h3><div class="banner"><div><span class="tag">SCORE 分野 · BEGINNER</span><h3>五線譜と音の高さ</h3><p>音符の位置と、五線譜の基本を確認しよう。</p><button class="btn primary" data-page="practice">レッスンを開く →</button></div><div class="big">𝄞</div></div><div class="sectionhead"><div><div class="eyebrow">YOUR NEXT STEP</div><h2>学習の進み具合</h2></div></div><div class="progress"><span id="homeProgress"></span></div><p id="progressText">まずは1つのレッスンから始めましょう。</p></section></div>
@@ -159,7 +159,7 @@ function persist(){localStorage.setItem("fmusic-v2",JSON.stringify(progress));up
 function updateStats(){["lessonCount","myLessons"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=progress.lessons});["xpCount","myXp"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=id==="xpCount"?progress.xp+" XP":progress.xp});["levelCount","myLevel"].forEach(id=>{let e=document.getElementById(id);if(e)e.textContent=progress.xp>=3500?"L5":progress.xp>=2000?"L4":progress.xp>=1000?"L3":progress.xp>=500?"L2":progress.xp>=100?"L1":"L0"});let pct=Math.min(100,progress.xp%100);let bar=document.getElementById("homeProgress");if(bar)bar.style.width=pct+"%";let pt=document.getElementById("progressText");if(pt)pt.textContent=progress.lessons?progress.lessons+"レッスン完了。次のテーマにも挑戦してみましょう。":"まずは1つのレッスンから始めましょう。";let g=document.getElementById("goalView");if(g)g.textContent=progress.goal?"設定済み":"—";let gt=document.getElementById("goalText");if(gt)gt.textContent=progress.goal||"未設定";let gi=document.getElementById("goalInput");if(gi)gi.value=progress.goal;let ji=document.getElementById("journalInput");if(ji)ji.value=progress.journal;let h=document.getElementById("history");if(h)h.innerHTML=progress.history.length?progress.history.slice().reverse().map(x=>'<div class="datarow"><b>'+x+'</b><span>学習記録</span></div>').join(""):"<p>学習を始めると、ここに記録が表示されます。</p>"}
 function go(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("sidebar").classList.remove("open");window.scrollTo(0,0)}
 document.addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)go(b.dataset.page);let m=e.target.closest("[data-modal]");if(m)document.getElementById(m.dataset.modal).classList.add("open");if(e.target.matches("[data-close]"))e.target.closest(".modal").classList.remove("open")});
-document.getElementById("hamb").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
+document.getElementById("hamb").onclick=()=>{const side=document.getElementById("sidebar"),btn=document.getElementById("hamb"),opened=side.classList.toggle("open");btn.setAttribute("aria-expanded",String(opened));};document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("sidebar").classList.remove("open");document.getElementById("hamb").setAttribute("aria-expanded","false");}});
 function labCard(l,i,mini){return mini?'<button class="mini" data-lab="'+i+'"><span class="symbol">'+l[2]+'</span><b>'+l[0]+'</b><small>'+l[1]+'</small></button>':'<button class="labcard" data-lab="'+i+'"><span class="symbol">'+l[2]+'</span><h3>'+l[0]+'</h3><p>'+l[1]+'</p><small>学習項目 '+l[4].split(",").length+' · 詳細を見る →</small></button>'}
 function drawLabs(){document.getElementById("homeLabs").innerHTML=labs.slice(0,6).map((l,i)=>labCard(l,i,true)).join("");document.getElementById("allLabs").innerHTML=labs.map((l,i)=>labCard(l,i,false)).join("")}
 function openLab(i){let l=labs[i];document.getElementById("labDetailContent").innerHTML='<div class="detailhead"><div><div class="eyebrow">F.MUSIC 分野O · LEARNING AREA '+String(i+1).padStart(2,"0")+'</div><h2>'+l[0]+'</h2><p>'+l[1]+' — '+l[3]+'</p><span class="tag">全年齢対象</span><span class="tag">全レベル対応</span></div><div class="symbol">'+l[2]+'</div></div><div class="sectionhead"><div><div class="eyebrow">学習内容</div><h2>学習カリキュラム</h2></div><span class="statuspill">教材を順次拡充</span></div><div class="detailgrid">'+l[4].split(",").map((x,n)=>'<article class="module"><div class="moduleicon">'+["◈","♫","⌁","◎","▤","✧","◇"][n%7]+'</div><h4>'+String(n+1).padStart(2,"0")+' · '+x+'</h4><p>基礎知識・図解・例題・演習・振り返りで段階的に学習します。</p><span class="statuspill">レッスンひな形</span></article>').join("")+'</div><div class="sectionhead"><div><div class="eyebrow">学習の流れ</div><h2>学び方</h2></div></div><div class="toolgrid"><div class="feature"><h3>01・学ぶ</h3><p>解説・図・音声で理解する。</p></div><div class="feature"><h3>02・練習する</h3><p>選択問題・入力問題で練習する。</p></div><div class="feature"><h3>03・体験する</h3><p>演奏・創作・実践に応用する。</p></div><div class="feature"><h3>04・振り返る</h3><p>復習・弱点分析で定着させる。</p></div></div><p style="color:#929aa2;font-size:10px;margin-top:18px">※カリキュラム構成のプレビューです。各レッスンの詳細教材は順次追加します。</p>';go("labdetail")}
@@ -601,5 +601,60 @@ button:disabled{opacity:.4!important}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b8a7e7!important;outline-offset:2px!important}
 @media(max-width:740px){.sidebar{background:#fafafd!important;box-shadow:12px 0 30px #34354520!important}.topbar{background:#f0f1f4ed!important}.btn,.publicbtn{min-height:43px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="fm-ux-system-v3">
+/* F.music labo · unified interaction and layout refinement */
+:root{--fm-ink:#343545;--fm-muted:#666879;--fm-line:#e1e2e9;--fm-lilac:#e8e0f7;--fm-mint:#e8f3ec;--fm-shadow:0 5px 18px rgba(45,43,63,.055)}
+html{scroll-padding-top:76px}
+body{font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+.main{width:calc(100% - 246px);max-width:1560px;padding-left:clamp(20px,3.2vw,48px);padding-right:clamp(20px,3.2vw,48px)}
+.page{max-width:1420px;margin-inline:auto;padding-top:clamp(24px,3.2vw,42px);padding-bottom:44px}
+.topbar{position:sticky;top:0;z-index:12;background:rgba(240,241,244,.94);backdrop-filter:blur(14px);padding-inline:2px}
+.hero{min-height:205px}
+.hero h1,.intro h1{font-weight:700;letter-spacing:-.045em}
+.hero p,.intro p,.lead{line-height:1.9}
+.sectionhead{margin-top:30px;margin-bottom:15px}
+.sectionhead h2{font-size:clamp(17px,1.6vw,21px);letter-spacing:-.025em}
+.stat,.panel,.labcard,.feature,.module,.cert,.librarycard,.teacher-card{border-radius:16px;box-shadow:var(--fm-shadow);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.labcard,.feature,.mini,.answer,.btn,.publicbtn,.subtabs button,.scoreopts button{transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.labcard:hover,.feature:hover,.teacher-card:hover,.librarycard:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(45,43,63,.09);border-color:#cfc5e5}
+.labcard:focus-visible,.mini:focus-visible,.answer:focus-visible{outline:3px solid #b9a8e4;outline-offset:3px}
+.btn,.publicbtn,.subtabs button,.scoreopts button{min-height:42px}
+.nav button{min-height:39px;font-size:12px}
+.nav button:focus-visible,.hamb:focus-visible,.avatar:focus-visible{outline:3px solid #b9a8e4;outline-offset:2px}
+.search{min-height:44px}
+input,select,textarea{border-radius:10px}
+textarea{line-height:1.75}
+.modalbox{max-height:min(86vh,760px)}
+.footer{line-height:1.8}
+@media(min-width:1500px){.main{margin-left:246px}.page{padding-top:42px}}
+@media(max-width:1100px){.main{width:calc(100% - 246px);padding-inline:22px}.page{padding-top:28px}}
+@media(max-width:740px){
+ .main{width:100%;padding-inline:15px}
+ .topbar{margin-inline:-15px;padding-inline:15px}
+ .sidebar{width:min(290px,86vw);padding:18px 14px}
+ .sidebar.open{box-shadow:18px 0 48px rgba(35,34,48,.22)}
+ .page{padding-top:22px;padding-bottom:32px}
+ .hero{min-height:170px;align-items:center}
+ .hero p{font-size:12px;line-height:1.8}
+ .sectionhead{margin-top:24px}
+ .stat,.panel,.teacher-card,.feature,.librarycard{border-radius:14px}
+ .topright{gap:8px}
+ .status{font-size:9px;padding:5px 8px}
+}
+@media(max-width:390px){
+ .main{padding-inline:11px}
+ .topbar{margin-inline:-11px;padding-inline:11px}
+ .hero{gap:8px}
+ .hero h1{font-size:28px}
+ .heroart{font-size:64px}
+ .actions{gap:7px}
+ .actions .btn{flex:1 1 auto}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 </style>
 </body></html>
