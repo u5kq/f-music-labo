@@ -331,6 +331,7 @@ drawLabs();updateStats();
 
 /* Searchable original music knowledge library */
 (()=>{
+ const esc=v=>String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
  const host=document.getElementById("libraryGrid");if(!host||document.getElementById("fmLibraryDetail"))return;
  const entries=[
  ["音程","楽典","2つの音の高さの隔たりを、度数と音程の種類で表す概念。","まず音名を数えて度数を決め、その後に半音数と完全系・長短系・増減系を確認する。異名同音でも綴りが違えば音程名が変わる。"],
