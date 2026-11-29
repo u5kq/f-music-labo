@@ -47,7 +47,45 @@ textarea{background:#fff!important;border-color:#e3deed!important;color:#4d4962!
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c9bafa;outline-offset:2px}
 @media(max-width:740px){.sidebar{background:rgba(255,255,255,.98);box-shadow:15px 0 35px #6b5b9230}.heroart{color:#b8a8e5}.topbar{background:rgba(251,250,255,.82)}}
 
-</style></head><body>
+</style></head><body><style>
+body:not(.entered) .sidebar,body:not(.entered) .main{display:none!important}
+#publicLanding{min-height:100vh;padding:30px max(22px,calc((100vw - 1120px)/2)) 60px;background:radial-gradient(circle at 10% 8%,#f0e9ff,transparent 30%),radial-gradient(circle at 90% 18%,#e5f7ef,transparent 28%),#fbfaff;color:#343348}
+.publicnav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 35px}
+.publicbrand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.publicmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#e8ddff,#d9f2ec);display:grid;place-items:center;font-size:24px;color:#554975}
+.publicnav button,.publicbtn{border:1px solid #ded9eb;background:white;color:#5d5874;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer}
+.publicbtn.primary{background:linear-gradient(120deg,#dcd1ff,#c9eee4);border:0;color:#4b4568}
+.publichero{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;padding:55px 0 48px}
+.publichero h1{font-size:clamp(38px,6vw,68px);line-height:1.2;letter-spacing:-.055em;margin:15px 0}
+.publichero p{font-size:16px;line-height:2;color:#77758c;max-width:590px}
+.publicart{border-radius:34px;min-height:300px;background:linear-gradient(145deg,#eee7ff,#e6f7f0 60%,#fff2df);display:grid;place-items:center;font-size:150px;color:#a18cdb;box-shadow:0 18px 50px #9888bd20}
+.publiceyebrow{font-size:11px;letter-spacing:.12em;color:#8d7ac1;font-weight:800}
+.publicsection{padding:35px 0}
+.publicsection h2{font-size:27px;margin:8px 0 10px}
+.publicmuted{color:#77758c;line-height:1.9}
+.publicgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
+.publiccard{background:#ffffffd9;border:1px solid #e9e4f1;border-radius:18px;padding:19px;box-shadow:0 6px 20px #6b5b920b}
+.publiccard b{display:block;margin:6px 0}.publiccard p{font-size:13px;color:#77758c;line-height:1.8;margin:4px 0}
+.publiclabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:18px}
+.publiclab{padding:12px;background:#fff;border:1px solid #e9e4f1;border-radius:12px;font-size:13px;font-weight:700}
+.publiclab:nth-child(4n+1){background:#f5f0ff}.publiclab:nth-child(4n+2){background:#eff9f4}.publiclab:nth-child(4n+3){background:#fff8ed}.publiclab:nth-child(4n){background:#eff7ff}
+.publicfoot{margin-top:38px;padding-top:20px;border-top:1px solid #e9e4f1;color:#918ca0;font-size:12px}
+#loginPanel{display:none;position:fixed;inset:0;background:#51496866;backdrop-filter:blur(7px);z-index:100;place-items:center;padding:18px}
+#loginPanel.open{display:grid}.loginbox{width:min(440px,100%);background:#fff;border:1px solid #e5deef;border-radius:22px;padding:26px;box-shadow:0 25px 80px #51496835}
+.loginbox input{display:block;width:100%;padding:13px;border:1px solid #e3deed;border-radius:11px;margin:9px 0 14px;background:#fff;color:#343348}
+.loginbox .publicbtn{width:100%;margin-top:8px}.loginhint{font-size:12px;color:#817d93;line-height:1.8}
+@media(max-width:700px){#publicLanding{padding:18px 18px 40px}.publichero{grid-template-columns:1fr;padding:28px 0}.publicart{min-height:180px;font-size:100px}.publicgrid{grid-template-columns:1fr 1fr}.publiclabs{grid-template-columns:repeat(2,1fr)}.publicnav{padding-bottom:18px}.publichero h1{font-size:42px}}
+</style>
+<section id="publicLanding">
+ <header class="publicnav"><div class="publicbrand"><span class="publicmark">♫</span><span>F.music labo<small style="display:block;font-size:10px;color:#8b849d;font-weight:500">音楽を知り、学び、奏でる。</small></span></div><button id="openLogin">ログイン</button></header>
+ <section class="publichero"><div><div class="publiceyebrow">すべての人のための音楽学習プラットフォーム</div><h1>音楽を、もっと深く。<br><span style="color:#9b88d0">もっと自由に。</span></h1><p>楽譜の読み方から音楽理論、楽器、演奏、作曲まで。自分のペースで学び、練習し、音楽の世界を広げていく場所です。</p><button class="publicbtn primary" id="heroLogin">学びの世界へ進む　→</button></div><div class="publicart">𝄞 ♫</div></section>
+ <section class="publicsection"><div class="publiceyebrow">F.MUSIC LABOについて</div><h2>学ぶ人にも、教える人にも。</h2><p class="publicmuted">幼児から専門家まで、初めて音楽に触れる人から深く研究する人まで。年齢や経験に合わせて学習内容を選べます。学習者と先生の両方を支える総合的な音楽学習環境を目指します。</p><div class="publicgrid"><article class="publiccard"><div style="font-size:28px">📖</div><b>わかりやすく学ぶ</b><p>図解・音の例・段階的な解説で、音楽の基礎から専門分野まで学びます。</p></article><article class="publiccard"><div style="font-size:28px">🎧</div><b>聴いて、試して、身につける</b><p>譜読み、聴音、リズム、演奏など、体験を通した練習を用意します。</p></article><article class="publiccard"><div style="font-size:28px">🎼</div><b>創作と合奏にも広げる</b><p>作曲・編曲、吹奏楽、アンサンブルなど、学んだ知識を実践につなげます。</p></article></div></section>
+ <section class="publicsection"><div class="publiceyebrow">12の学習分野</div><h2>興味のあるところから始めよう。</h2><p class="publicmuted">各分野を横断して、自分に合った順番で学べます。</p><div class="publiclabs"><div class="publiclab">🎼 楽譜・譜読み</div><div class="publiclab">🎹 楽典・音楽理論</div><div class="publiclab">🥁 リズム・拍子</div><div class="publiclab">👂 聴音・音感</div><div class="publiclab">🎺 楽器学</div><div class="publiclab">🎷 吹奏楽・合奏</div><div class="publiclab">🎻 演奏技術</div><div class="publiclab">✍️ 作曲・編曲</div><div class="publiclab">📜 音楽史</div><div class="publiclab">🔎 専門音楽学</div><div class="publiclab">🌱 子ども音楽</div><div class="publiclab">🏅 試験・入試対策</div></div></section>
+ <section class="publicsection"><div class="publiceyebrow">学習の流れ</div><h2>理解から、実践、振り返りへ。</h2><div class="publicgrid"><article class="publiccard"><b>01　学ぶ</b><p>解説や図、音の例で基本を理解。</p></article><article class="publiccard"><b>02　練習する</b><p>問題やトレーニングで確認。</p></article><article class="publiccard"><b>03　体験・振り返り</b><p>演奏や創作に応用し、学びを記録。</p></article></div></section>
+ <section class="publicsection" style="text-align:center"><h2>あなたの音楽の学びを、ここから。</h2><p class="publicmuted">ログイン後に、学習メニューと自分の学習ページが開きます。</p><button class="publicbtn primary" id="bottomLogin">ログインして始める　→</button></section>
+ <footer class="publicfoot">F.music labo　｜　folio 傘下の音楽学習プラットフォーム<br>※現在は試作版です。アカウント認証・クラウド同期など、一部機能は準備中です。</footer>
+</section>
+<div id="loginPanel"><div class="loginbox"><button id="closeLogin" style="float:right;border:0;background:transparent;font-size:20px;color:#777">×</button><div class="publiceyebrow">F.MUSIC LABO</div><h2 style="margin:8px 0">ログイン</h2><p class="loginhint">ログインすると、学習メニューが表示されます。</p><label>メールアドレス<input type="email" placeholder="メールアドレス（画面見本）"></label><label>パスワード<input type="password" placeholder="パスワード（画面見本）"></label><p class="loginhint">現在は認証機能を接続していないため、下のボタンは試作版への入室用です。実際のアカウント認証ではありません。</p><button class="publicbtn primary" id="demoEnter">体験版として入る</button><button class="publicbtn" id="cancelLogin">戻る</button></div></div>
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">f.</div><div><strong>F.music labo</strong><small>folio 傘下・音楽学習プラットフォーム</small></div></div>
 <div class="navlabel">全体メニュー</div><nav class="nav">
 <button class="active" data-page="home"><span class="ni">⌂</span>ホーム</button><button data-page="learning"><span class="ni">♫</span>学習分野 <span class="count">12</span></button><button data-page="path"><span class="ni">⌘</span>学習マップ</button><button data-page="practice"><span class="ni">◎</span>練習室</button>
@@ -124,5 +162,10 @@ document.getElementById("askAi").onclick=()=>{let q=document.getElementById("aiQ
 document.getElementById("saveGoal").onclick=()=>{progress.goal=document.getElementById("goalInput").value.trim();persist()};document.getElementById("saveJournal").onclick=()=>{progress.journal=document.getElementById("journalInput").value;persist();document.getElementById("journalStatus").textContent="この端末に保存しました。"};
 document.getElementById("resetData").onclick=()=>{if(confirm("このブラウザ内の学習記録をリセットしますか？")){progress={xp:0,lessons:0,goal:"",journal:"",history:[]};persist()}};
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open")}));
-drawLabs();updateStats();
+
+document.getElementById("openLogin").onclick=()=>document.getElementById("loginPanel").classList.add("open");
+["heroLogin","bottomLogin"].forEach(id=>document.getElementById(id).onclick=()=>document.getElementById("loginPanel").classList.add("open"));
+["closeLogin","cancelLogin"].forEach(id=>document.getElementById(id).onclick=()=>document.getElementById("loginPanel").classList.remove("open"));
+document.getElementById("demoEnter").onclick=()=>{document.body.classList.add("entered");document.getElementById("publicLanding").style.display="none";document.getElementById("loginPanel").classList.remove("open");window.scrollTo(0,0)};
+\ndrawLabs();updateStats();
 </script></body></html>
