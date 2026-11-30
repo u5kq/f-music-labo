@@ -294,12 +294,85 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 55% 34%
 }
 @media(hover:none){.track:hover,.mood:hover{transform:none}}
 
+
+/* ── Music catalog redesign 3.0 ── */
+:root{--bg:#0b0c11;--surface:#151720;--surface2:#1d202a;--line:#ffffff18;--text:#f8f6fc;--muted:#aaa7b7;--lav:#d9cdf4;--mint:#bfe7d5}
+html{scroll-padding-top:88px}
+.catalog-nav{position:sticky;top:72px;z-index:15;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:11px 0 13px;margin:0 0 20px;background:linear-gradient(180deg,rgba(11,12,17,.97),rgba(11,12,17,.88));backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.catalog-nav::-webkit-scrollbar{display:none}
+.catalog-nav a{flex:0 0 auto;text-decoration:none;border:1px solid #ffffff18;background:#ffffff06;border-radius:999px;padding:8px 13px;color:#e8e3f0;font-size:10px;font-weight:700;transition:.18s}
+.catalog-nav a span{color:#bfb0e3;font-size:9px;margin-right:5px;font-variant-numeric:tabular-nums}
+.catalog-nav a:hover{background:#d9cdf4;color:#332b40;border-color:#d9cdf4}
+.catalog-nav a:hover span{color:#514666}
+.searchpanel{border-radius:25px;padding:clamp(14px,2.4vw,24px);box-shadow:0 22px 65px #0005,inset 0 1px #ffffff0c}
+.searchrow{align-items:stretch}
+.searchrow input{min-height:54px;font-size:14px;padding:15px 18px}
+.searchrow button{font-size:12px;letter-spacing:.02em}
+.filterline{gap:10px}
+.filterline label{font-weight:700;color:#c2bdcd}
+.section{scroll-margin-top:100px}
+.sectionhead{align-items:center}
+.sectionhead h2{font-size:clamp(20px,2.2vw,26px)}
+.sectionhead .eyebrow{font-size:9px}
+.mood{min-height:124px}
+.mood:focus-visible,.artistpick:focus-visible,.chip:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.columns .panel{min-height:170px;display:flex;flex-direction:column;justify-content:center}
+.columns .panel h3{font-size:17px;margin:7px 0}
+.chipgroup{gap:8px}
+.chipgroup .chip{padding:9px 13px}
+.artistgrid{gap:9px}
+.artistpick{font-size:11px;padding:9px 14px}
+.profilebar{gap:14px}
+.results{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.track{border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:1.08;flex:0 0 auto}
+.cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#090a0f55);pointer-events:none}
+.cover img{position:relative;z-index:0}
+.cover .placeholder{background:radial-gradient(circle at 50% 45%,#66587d,#292635 55%,#171b1b);font-size:52px}
+.trackbody{display:flex;flex:1;flex-direction:column;padding:13px}
+.trackbody h3{font-size:13px;min-height:40px;margin:4px 0 5px}
+.artistname{font-size:11px;color:#e1dbea}
+.albumname{margin-top:4px}
+.trackmeta{margin-top:8px;min-height:15px}
+.trackactions{margin-top:auto;padding-top:12px}
+.trackactions button,.trackactions a{font-size:10px;font-weight:700;padding:9px 6px}
+.applelink{margin-top:8px;font-size:10px}
+.resultshead{gap:10px}
+#resultCount{display:inline-flex;align-items:center;border:1px solid #cbbcf044;background:#cbbcf012;border-radius:99px;padding:4px 10px;color:#d9cdf4;font-weight:700}
+.status{padding:9px 12px;border-radius:12px;background:#ffffff05}
+.empty{background:linear-gradient(145deg,#191a24,#11131a);border-color:#ffffff24}
+#favorites{padding-top:5px}
+.notice{margin-top:30px}
+@media(max-width:850px){.results{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-nav{top:72px}}
+@media(max-width:560px){
+ .top{position:sticky;top:0}
+ .catalog-nav{top:65px;margin-bottom:14px;padding:9px 0 11px;gap:6px}
+ .catalog-nav a{font-size:9px;padding:8px 11px}
+ .searchpanel{padding:11px;border-radius:18px}
+ .searchrow input{min-height:46px;font-size:11px}
+ .filterline{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center}
+ .filterline label[for="sortFilter"]{grid-column:1}
+ .filterline #sortFilter{grid-column:2/-1}
+ .columns .panel{min-height:0}
+ .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .cover{aspect-ratio:1}
+ .trackbody{padding:9px;min-height:164px}
+ .trackbody h3{font-size:11px;min-height:34px}
+ .artistname{font-size:9px}
+ .trackmeta{font-size:8px}
+ .trackactions button,.trackactions a{font-size:8px;padding:8px 3px}
+ .applelink{font-size:9px}
+ .section{scroll-margin-top:132px}
+}
+@media(min-width:561px) and (max-width:850px){.trackbody{padding:11px}}
+@media(prefers-reduced-motion:reduce){.catalog-nav a,.track,.mood{transition:none}}
 </style>
 </head>
 <body>
 <header class="top shell"><a class="brand" href="index.html"><span class="brandmark">♫</span><span>F.music labo<small>MUSIC DISCOVERY</small></span></a><a class="toplink" href="index.html">← 学習トップへ</a></header>
 <main class="shell">
 <section class="hero"><div><div class="eyebrow">FIRIO. / F.MUSIC LABO</div><h1>音楽との出会いを、<br><em>もっと自由に。</em></h1><p>曲名やアーティスト名で探す。気分や場面から見つける。年代をたどって新しいお気に入りに出会う。あなたの「好き」を少しずつ広げる音楽ディスカバリー。</p></div><div class="hero-art" aria-hidden="true"><div class="vinyl"></div></div></section>
+<nav class="catalog-nav" aria-label="カタログ内メニュー"><a href="#searchResults"><span>01</span> 楽曲を探す</a><a href="#moods"><span>02</span> 気分から</a><a href="#eraExplore"><span>03</span> 年代・ジャンル</a><a href="#artistPicks"><span>04</span> アーティスト</a><a href="#favorites"><span>05</span> お気に入り</a></nav>
 <section class="searchpanel" aria-label="楽曲検索"><form class="searchrow" id="searchForm"><input id="query" type="search" autocomplete="off" placeholder="曲名・アーティスト名・アルバム名で検索" aria-label="曲名・アーティスト名・アルバム名"><button class="btn primary" type="submit">検索する ↗</button></form><div class="quickline"><span class="micro">人気の検索：</span><button class="chip" data-query="back number">back number</button><button class="chip" data-query="RADWIMPS">RADWIMPS</button><button class="chip" data-query="あいみょん">あいみょん</button><button class="chip" data-query="スピッツ">スピッツ</button><button class="chip" data-query="昭和歌謡 名曲">昭和歌謡</button><button class="chip" data-query="J-POP 恋愛ソング">恋愛ソング</button><button class="chip" data-query="童謡 唱歌">童謡・唱歌</button></div><div class="filterline"><label for="eraFilter">年代</label><select id="eraFilter"><option value="all">すべて</option><option value="2020">2020年代</option><option value="2010">2010年代</option><option value="2000">2000年代</option><option value="1990">1990年代</option><option value="classic">1989年以前</option></select><label for="genreFilter">ジャンル</label><select id="genreFilter"><option value="all">すべて</option><option value="J-Pop">J-Pop</option><option value="Rock">ロック</option><option value="Pop">ポップ</option><option value="Classical">クラシック</option><option value="Enka">演歌</option><option value="Soundtrack">サウンドトラック</option></select><label for="sortFilter">並び順</label><select id="sortFilter"><option value="relevance">おすすめ順</option><option value="newest">新しい順</option><option value="oldest">古い順</option><option value="title">曲名順</option></select></div></section>
 
 <section class="section"><div class="sectionhead"><div><div class="eyebrow">MOOD & MOMENT</div><h2>今の気分から探す</h2><p>今日のあなたに合う音楽の入口。</p></div></div><div class="moods" id="moods">
@@ -311,7 +384,7 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 55% 34%
 <button class="mood" data-mood="travel"><span class="emoji">🚃</span><b>移動時間を楽しみたいとき</b><small>通学・散歩・ドライブ</small></button>
 </div></section>
 
-<section class="section columns"><article class="panel"><div class="eyebrow">EXPLORE BY ERA</div><h3>時代をたどる</h3><p>新しいヒット曲から、長く歌い継がれてきた音楽まで。</p><div class="chipgroup"><button class="chip" data-era="2020">2020年代 J-POP</button><button class="chip" data-era="2010">2010年代</button><button class="chip" data-era="2000">2000年代</button><button class="chip" data-era="1990">1990年代</button><button class="chip" data-query="昭和歌謡 名曲">昭和歌謡</button><button class="chip" data-query="フォーク ニューミュージック">フォーク・ニューミュージック</button></div></article><article class="panel"><div class="eyebrow">EXPLORE BY GENRE</div><h3>音楽のジャンルを広げる</h3><p>いつも聴いている音楽とは違う世界にも寄り道。</p><div class="chipgroup"><button class="chip" data-query="J-POP バンド">J-POP・バンド</button><button class="chip" data-query="クラシック ピアノ">クラシック</button><button class="chip" data-query="演歌 名曲">演歌</button><button class="chip" data-query="童謡 唱歌">童謡・唱歌</button><button class="chip" data-query="合唱曲">合唱曲</button><button class="chip" data-query="映画音楽 サウンドトラック">映画音楽</button></div></article></section>
+<section class="section columns" id="eraExplore"><article class="panel"><div class="eyebrow">EXPLORE BY ERA</div><h3>時代をたどる</h3><p>新しいヒット曲から、長く歌い継がれてきた音楽まで。</p><div class="chipgroup"><button class="chip" data-era="2020">2020年代 J-POP</button><button class="chip" data-era="2010">2010年代</button><button class="chip" data-era="2000">2000年代</button><button class="chip" data-era="1990">1990年代</button><button class="chip" data-query="昭和歌謡 名曲">昭和歌謡</button><button class="chip" data-query="フォーク ニューミュージック">フォーク・ニューミュージック</button></div></article><article class="panel"><div class="eyebrow">EXPLORE BY GENRE</div><h3>音楽のジャンルを広げる</h3><p>いつも聴いている音楽とは違う世界にも寄り道。</p><div class="chipgroup"><button class="chip" data-query="J-POP バンド">J-POP・バンド</button><button class="chip" data-query="クラシック ピアノ">クラシック</button><button class="chip" data-query="演歌 名曲">演歌</button><button class="chip" data-query="童謡 唱歌">童謡・唱歌</button><button class="chip" data-query="合唱曲">合唱曲</button><button class="chip" data-query="映画音楽 サウンドトラック">映画音楽</button></div></article></section>
 
 <section class="section"><div class="sectionhead"><div><div class="eyebrow">YOUR TASTE</div><h2>好きなアーティストを教えて</h2><p>選んだアーティストをもとに、あなた向けの検索を組み立てます。</p></div></div><div class="artistgrid" id="artistPicks"></div><div class="profilebar"><div><strong id="profileTitle">あなたの音楽プロフィール</strong><p id="profileText">好きなアーティストを選ぶと、ここに保存されます。</p></div><button class="btn primary small" id="personalMix" type="button">好みに合わせて探す ✦</button></div></section>
 
