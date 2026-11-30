@@ -461,6 +461,7 @@ starterTracks.push(
  {id:"extra-classic-2",trackName:"涙そうそう",artistName:"夏川りみ",collectionName:"",releaseDate:"2001-03-23",artworkUrl100:"",trackViewUrl:"https://music.apple.com/jp/search?term="+encodeURIComponent("涙そうそう 夏川りみ"),previewUrl:"",genre:"J-Pop",durationMillis:0}
 );
 
+const uniqueStarter=new Map();starterTracks.forEach(x=>uniqueStarter.set((x.trackName+"|"+x.artistName).toLocaleLowerCase(),x));starterTracks.splice(0,starterTracks.length,...uniqueStarter.values());
 const moodTerms={love:"back number 恋愛 ソング",happy:"J-POP 元気 明るい",calm:"J-POP バラード 癒やし",focus:"クラシック ピアノ instrumental",nostalgia:"昭和歌謡 懐メロ 名曲",travel:"J-POP 爽やか ドライブ"};
 let era="all",genre="all",sort="relevance",current=[],requestNo=0,visibleCount=24;
 const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||"null");return v??fallback}catch{return fallback}};
