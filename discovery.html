@@ -509,7 +509,7 @@ const year=x=>{const n=Number(String(x.releaseDate||"").slice(0,4));return n>0?n
 const normalize=x=>({id:String(x.trackId||x.collectionId||x.trackName+x.artistName),trackName:x.trackName||x.collectionName||"曲名不明",artistName:x.artistName||"アーティスト不明",collectionName:x.collectionName||"",releaseDate:x.releaseDate||"",artworkUrl100:x.artworkUrl100||"",trackViewUrl:x.trackViewUrl||"",previewUrl:x.previewUrl||"",genre:x.primaryGenreName||"",durationMillis:Number(x.trackTimeMillis||0)});
 
 async function hydrateStarterArtwork(){
- const artists=[...new Set(starterTracks.filter(x=>!x.artworkUrl100).map(x=>x.artistName))],lookup=new Map();
+ const artists=[...new Set(starterTracks.filter(x=>!x.artworkUrl100).map(x=>x.artistName))].slice(0,20),lookup=new Map();
  for(let i=0;i<artists.length;i+=5){
   const batch=artists.slice(i,i+5);
   const groups=await Promise.all(batch.map(async artist=>{try{const p=new URLSearchParams({term:artist,country:"JP",media:"music",entity:"song",limit:"100",lang:"ja_jp",explicit:"No"});const d=await jsonp(API+"?"+p.toString());return d.results||[]}catch{return []}}));
