@@ -340,7 +340,26 @@ const year=x=>{const n=Number(String(x.releaseDate||"").slice(0,4));return n>0?n
 const normalize=x=>({id:String(x.trackId||x.collectionId||x.trackName+x.artistName),trackName:x.trackName||x.collectionName||"曲名不明",artistName:x.artistName||"アーティスト不明",collectionName:x.collectionName||"",releaseDate:x.releaseDate||"",artworkUrl100:x.artworkUrl100||"",trackViewUrl:x.trackViewUrl||"",previewUrl:x.previewUrl||"",genre:x.primaryGenreName||"",durationMillis:Number(x.trackTimeMillis||0)});
 function yearMatch(x){const y=year(x);if(era==="all")return true;if(!y)return false;if(era==="2020")return y>=2020;if(era==="2010")return y>=2010&&y<=2019;if(era==="2000")return y>=2000&&y<=2009;if(era==="1990")return y>=1990&&y<=1999;return y<1990}
 function genreMatch(x){if(genre==="all")return true;const g=(x.genre||"").toLowerCase();return g.includes(genre.toLowerCase())||(genre==="J-Pop"&&g.includes("j-pop"))}
-function jsonp(url){return new Promise((resolve,reject)=>{const cb="fmMusicCB"+Date.now()+Math.floor(Math.random()*100000),script=document.createElement("script"),timer=setTimeout(()=>finish(new Error("timeout")),14000);let done=false;function finish(err,data){if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();err?reject(err):resolve(data)}window[cb]=data=>finish(null,data);script.onerror=()=>finish(new Error("network"));script.src=url+"&callback="+cb;document.head.appendChild(script)})}
+async function jsonp(url){
+  // Prefer normal JSON requests, with JSONP as a compatibility fallback.
+  try{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(url,{mode:"cors",signal:controller.signal,headers:{Accept:"application/json"}});
+      if(!response.ok)throw new Error("http "+response.status);
+      const data=await response.json();
+      if(!data||!Array.isArray(data.results))throw new Error("invalid response");
+      return data;
+    }finally{clearTimeout(timer)}
+  }catch(fetchError){
+    return new Promise((resolve,reject)=>{
+      const cb="fmMusicCB"+Date.now()+Math.floor(Math.random()*100000),script=document.createElement("script"),timer=setTimeout(()=>finish(new Error("timeout")),16000);let done=false;
+      function finish(err,data){if(done)return;done=true;clearTimeout(timer);try{delete window[cb]}catch{}script.remove();err?reject(err):resolve(data)}
+      window[cb]=data=>{if(!data||!Array.isArray(data.results)){finish(new Error("invalid response"));return}finish(null,data)};
+      script.onerror=()=>finish(new Error("network"));script.src=url+(url.includes("?")?"&":"?")+"callback="+cb;document.head.appendChild(script);
+    });
+  }
+}
 function filtered(){let a=current.filter(x=>yearMatch(x)&&genreMatch(x));if(sort==="newest")a.sort((x,y)=>(year(y)||0)-(year(x)||0));else if(sort==="oldest")a.sort((x,y)=>(year(x)||9999)-(year(y)||9999));else if(sort==="title")a.sort((x,y)=>x.trackName.localeCompare(y.trackName,"ja"));return a}
 function card(x,mode){
 const saved=favorites().some(y=>y.id===x.id),yr=year(x),duration=x.durationMillis?Math.floor(x.durationMillis/60000)+":"+String(Math.floor(x.durationMillis/1000)%60).padStart(2,"0"):"";
@@ -386,6 +405,8 @@ $("clearHistory").addEventListener("click",()=>{if(confirm("検索履歴をす�
 $("clearFavorites").addEventListener("click",()=>{if(confirm("お気に入りをすべて削除しますか？")){safeWrite(FAV,[]);renderFavorites();if(current.length)render(filtered(),$("results"),"search")}});
 $("closePlayer").addEventListener("click",()=>{$("audio").pause();$("audio").removeAttribute("src");$("player").classList.remove("show")});
 renderProfile();renderHistory();renderFavorites();
+// Show starter tracks immediately instead of opening to an empty catalogue.
+search("J-POP","まず聴きたいおすすめ曲");
 })();
 </script>
 </body></html>
