@@ -531,7 +531,7 @@ const normalize=x=>({id:String(x.trackId||x.collectionId||x.trackName+x.artistNa
 
 async function hydrateStarterArtwork(){
  const artists=[...new Set(starterTracks.filter(x=>!x.artworkUrl100).map(x=>x.artistName))],lookup=new Map(),byArtist=new Map();
- const keyText=v=>String(v||"").toLocaleLowerCase("ja").normalize("NFKC").replace(/[\\s　・。、！？!?,.「」『』（）()［］【】\-ー〜～:：&＆]/g,"");
+ const keyText=v=>String(v||"").toLocaleLowerCase("ja").normalize("NFKC").replace(/[\s　・。、！？!?,.「」『』（）()［］【】\-ー〜～:：&＆]/g,"");
  const keyArtist=v=>keyText(v).replace(/(official髭男dism|official)/g,"");
  for(let i=0;i<artists.length;i+=5){
   const batch=artists.slice(i,i+5);
