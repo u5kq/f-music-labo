@@ -410,6 +410,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .trackmeta{color:#91a8bb}
 @media(max-width:560px){.track:hover{transform:none}.cover{aspect-ratio:1/1}.trackbody{min-height:172px}}
 
+
+/* Midnight blue / electric blue / citrus palette */
+:root{--bg:#080f19;--surface:#101c2a;--surface2:#17283a;--line:#29445a;--text:#f4f8fc;--muted:#9eb2c5;--lav:#79c9f2;--mint:#c6e77a;--accent:#55b8ef}
+body{background-color:#080f19;background-image:radial-gradient(ellipse 55% 35% at 8% 0%,rgba(42,132,190,.22),transparent 72%),radial-gradient(ellipse 42% 30% at 100% 18%,rgba(164,197,77,.10),transparent 70%),linear-gradient(180deg,#0c1725 0%,#080f19 78%)}
+.eyebrow{color:#83cef5}.hero h1 em{background-image:linear-gradient(105deg,#74c9f5 8%,#d0ec83 92%)}
+.brandmark{background:linear-gradient(135deg,#8bd7fa,#d3ec85);color:#102131}
+.btn.primary{background:linear-gradient(110deg,#83d3f8,#d3ed87);color:#102131}
+.searchpanel{border-color:#31516a}
+.searchrow input:focus{border-color:#65c6f4;box-shadow:0 0 0 3px #65c6f422}
+.chip:hover,.chip.active{background:#77c9f2;color:#092033;border-color:#77c9f2}
+.mood:hover,.mood.selected{border-color:#70c8f2;background:linear-gradient(145deg,#19364a,#1d2a24)}
+.artistpick.active{background:#17384c;border-color:#72c9f2}
+.track:hover{border-color:#78cdf4}
+.trackbadge{border-color:#3b6b87;background:#18364a;color:#b9e7ff}
+.trackbadge.mint{border-color:#667d39;background:#28351d;color:#e0f4a8}
+.trackactions button:not(:disabled):hover{background:#79c9f2;color:#092033;border-color:#79c9f2}
+.trackactions .saved{background:#263b20;border-color:#8eaa4c;color:#e0f4a8}
+.applelink{color:#8dd5f7}
+.player{border-color:#62bde8}
+.player audio{accent-color:#80ccef}
+@media(prefers-reduced-motion:reduce){.track:hover,.mood:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -509,14 +530,25 @@ const year=x=>{const n=Number(String(x.releaseDate||"").slice(0,4));return n>0?n
 const normalize=x=>({id:String(x.trackId||x.collectionId||x.trackName+x.artistName),trackName:x.trackName||x.collectionName||"曲名不明",artistName:x.artistName||"アーティスト不明",collectionName:x.collectionName||"",releaseDate:x.releaseDate||"",artworkUrl100:x.artworkUrl100||"",trackViewUrl:x.trackViewUrl||"",previewUrl:x.previewUrl||"",genre:x.primaryGenreName||"",durationMillis:Number(x.trackTimeMillis||0)});
 
 async function hydrateStarterArtwork(){
- const artists=[...new Set(starterTracks.filter(x=>!x.artworkUrl100).map(x=>x.artistName))].slice(0,20),lookup=new Map();
+ const artists=[...new Set(starterTracks.filter(x=>!x.artworkUrl100).map(x=>x.artistName))],lookup=new Map(),byArtist=new Map();
+ const keyText=v=>String(v||"").toLocaleLowerCase("ja").normalize("NFKC").replace(/[\\s　・。、！？!?,.「」『』（）()［］【】\-ー〜～:：&＆]/g,"");
+ const keyArtist=v=>keyText(v).replace(/(official髭男dism|official)/g,"");
  for(let i=0;i<artists.length;i+=5){
   const batch=artists.slice(i,i+5);
-  const groups=await Promise.all(batch.map(async artist=>{try{const p=new URLSearchParams({term:artist,country:"JP",media:"music",entity:"song",limit:"100",lang:"ja_jp",explicit:"No"});const d=await jsonp(API+"?"+p.toString());return d.results||[]}catch{return []}}));
-  groups.flat().forEach(raw=>{const item=normalize(raw),key=(item.trackName+"|"+item.artistName).toLocaleLowerCase();if(item.artworkUrl100)lookup.set(key,item)});
+  const groups=await Promise.all(batch.map(async artist=>{try{const p=new URLSearchParams({term:artist,country:"JP",media:"music",entity:"song",limit:"200",lang:"ja_jp",explicit:"No"});const d=await jsonp(API+"?"+p.toString());return {artist,items:d.results||[]}}catch{return {artist,items:[]}}}));
+  groups.forEach(group=>{const rows=group.items.map(normalize).filter(x=>x.artworkUrl100);byArtist.set(keyArtist(group.artist),rows);rows.forEach(item=>lookup.set(keyText(item.trackName)+"|"+keyArtist(item.artistName),item))});
  }
- starterTracks.forEach(item=>{const found=lookup.get((item.trackName+"|"+item.artistName).toLocaleLowerCase());if(found){item.artworkUrl100=found.artworkUrl100;item.collectionName=found.collectionName||item.collectionName;item.trackViewUrl=found.trackViewUrl||item.trackViewUrl;item.previewUrl=found.previewUrl||item.previewUrl;item.genre=found.genre||item.genre;item.durationMillis=found.durationMillis||item.durationMillis}});
- if(current.some(x=>String(x.id).startsWith("starter-")||String(x.id).startsWith("extra-")||String(x.id).startsWith("expanded-")))render(filtered(),$("results"),"search");
+ const findArtwork=item=>{
+  const exact=lookup.get(keyText(item.trackName)+"|"+keyArtist(item.artistName));if(exact)return exact;
+  const rows=byArtist.get(keyArtist(item.artistName))||[];
+  const title=keyText(item.trackName);
+  return rows.find(x=>{const candidate=keyText(x.trackName);return candidate===title||candidate.startsWith(title)||title.startsWith(candidate)})||null;
+ };
+ starterTracks.forEach(item=>{const found=findArtwork(item);if(found){item.artworkUrl100=found.artworkUrl100;item.collectionName=found.collectionName||item.collectionName;item.trackViewUrl=found.trackViewUrl||item.trackViewUrl;item.previewUrl=found.previewUrl||item.previewUrl;item.genre=found.genre||item.genre;item.durationMillis=found.durationMillis||item.durationMillis}});
+ // Also refresh the visible recommendation cards after the asynchronous catalog lookup.
+ const visibleKeys=new Set(starterTracks.map(x=>keyText(x.trackName)+"|"+keyArtist(x.artistName)));
+ current=current.map(item=>{if(item.artworkUrl100)return item;const key=keyText(item.trackName)+"|"+keyArtist(item.artistName);if(!visibleKeys.has(key))return item;const curated=starterTracks.find(x=>keyText(x.trackName)+"|"+keyArtist(x.artistName)===key);return curated?{...item,...curated,id:item.id}:item});
+ if($("resultTitle").textContent==="まず聴きたいおすすめ曲"){const merged=new Map();[...starterTracks,...current].forEach(x=>{const k=keyText(x.trackName)+"|"+keyArtist(x.artistName),old=merged.get(k);if(!old||(!old.artworkUrl100&&x.artworkUrl100))merged.set(k,x)});current=[...merged.values()];$("resultCount").textContent=filtered().length+" 曲";render(filtered(),$("results"),"search")}
 }
 
 function yearMatch(x){const y=year(x);if(era==="all")return true;if(!y)return false;if(era==="2020")return y>=2020;if(era==="2010")return y>=2010&&y<=2019;if(era==="2000")return y>=2000&&y<=2009;if(era==="1990")return y>=1990&&y<=1999;return y<1990}
