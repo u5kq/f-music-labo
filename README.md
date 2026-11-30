@@ -9,6 +9,7 @@ FIRIO. 傘下の、幼児から専門家まで・学習者と教師の双方を�
 - メインアプリ: https://u5kq.github.io/f-music-labo/
 - オリジナル教科書・問題集: https://u5kq.github.io/f-music-labo/textbook.html
 - 内部認定試験センター: https://u5kq.github.io/f-music-labo/certification.html
+- Music Discovery（楽曲検索）: https://u5kq.github.io/f-music-labo/discovery.html
 
 ## 12の学習分野
 
@@ -79,3 +80,14 @@ F.music labo独自の学習到達度を確認するための内部認定です�
 ## 公開方法
 
 GitHub Repository Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/(root)` を選択します。
+
+
+## Music Discovery（楽曲検索・発見）
+
+- 独立ページ discovery.html として提供し、メインアプリから相互に移動できます。
+- Apple iTunes Search APIを使った日本向けの楽曲検索（曲名・アーティスト等）
+- 近年のJ-POPから1990年代・2000年代、昭和歌謡、童謡・唱歌、合唱曲などを探す検索入口
+- 気分・シチュエーション別の検索導線、アーティスト検索
+- 年代フィルター、プレビューが提供される楽曲の試聴、Appleのストアページへのリンク
+- お気に入りをブラウザのlocalStorageに保存
+- 検索結果・プレビューはApple側の提供状況や利用条件に依存します。全曲の試聴・網羅を保証しません。
