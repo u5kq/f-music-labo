@@ -330,6 +330,27 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 55% 34%
 const API="https://itunes.apple.com/search",FAV="fmDiscoveryFavoritesV2",HIST="fmDiscoveryHistoryV2",PROFILE="fmDiscoveryProfileV1";
 const $=id=>document.getElementById(id);
 const starterArtists=["back number","RADWIMPS","あいみょん","Mrs. GREEN APPLE","Official髭男dism","スピッツ","Mr.Children","ゆず","川崎鷹也","藤井風","サザンオールスターズ","松任谷由実","中島みゆき","山口百恵","美空ひばり"];
+const starterTracks=[
+ ["高嶺の花子さん","back number",2013,"J-Pop"],
+ ["水平線","back number",2021,"J-Pop"],
+ ["クリスマスソング","back number",2015,"J-Pop"],
+ ["前前前世","RADWIMPS",2016,"Rock"],
+ ["スパークル","RADWIMPS",2016,"Rock"],
+ ["マリーゴールド","あいみょん",2018,"J-Pop"],
+ ["裸の心","あいみょん",2020,"J-Pop"],
+ ["青と夏","Mrs. GREEN APPLE",2018,"J-Pop"],
+ ["Pretender","Official髭男dism",2019,"J-Pop"],
+ ["チェリー","スピッツ",1996,"J-Pop"],
+ ["TSUNAMI","サザンオールスターズ",2000,"J-Pop"],
+ ["時代","中島みゆき",1975,"J-Pop"],
+ ["赤いスイートピー","松田聖子",1982,"J-Pop"],
+ ["川の流れのように","美空ひばり",1989,"Enka"],
+ ["翼をください","赤い鳥",1971,"J-Pop"],
+ ["ルビーの指環","寺尾聰",1981,"J-Pop"],
+ ["少年時代","井上陽水",1990,"J-Pop"],
+ ["世界に一つだけの花","SMAP",2003,"J-Pop"]
+].map((x,i)=>({id:"starter-"+i,trackName:x[0],artistName:x[1],collectionName:"",releaseDate:x[2]+"-01-01",artworkUrl100:"",trackViewUrl:"https://music.apple.com/jp/search?term="+encodeURIComponent(x[0]+" "+x[1]),previewUrl:"",genre:x[3],durationMillis:0}));
+
 const moodTerms={love:"back number 恋愛 ソング",happy:"J-POP 元気 明るい",calm:"J-POP バラード 癒やし",focus:"クラシック ピアノ instrumental",nostalgia:"昭和歌謡 懐メロ 名曲",travel:"J-POP 爽やか ドライブ"};
 let era="all",genre="all",sort="relevance",current=[],requestNo=0,visibleCount=24;
 const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key)||"null");return v??fallback}catch{return fallback}};
@@ -373,7 +394,7 @@ function renderFavorites(){render(favorites(),$("favoriteResults"),"favorite")}
 function renderHistory(){$("recentSearches").innerHTML=history().length?history().map(q=>'<button class="chip" data-query="'+esc(q)+'">'+esc(q)+'</button>').join(""):'<span class="micro">検索すると履歴が表示されます。</span>'}
 function renderProfile(){const p=profile();document.querySelectorAll("[data-artist]").forEach(b=>b.classList.toggle("active",p.includes(b.dataset.artist)));$("profileTitle").textContent=p.length?"選択中："+p.length+"組":"あなたの音楽プロフィール";$("profileText").textContent=p.length?p.join(" ・ "):"好きなアーティストを選ぶと、ここに保存されます。"}
 function updateFilters(){era=$("eraFilter").value;genre=$("genreFilter").value;sort=$("sortFilter").value;visibleCount=24;if(current.length){const list=filtered();$("resultCount").textContent=list.length+" 曲";render(list,$("results"),"search")}}
-async function search(q,title){q=q.trim();if(!q)return;if(q.length>100){setStatus("検索語句は100文字以内にしてください。","error");return}const thisRequest=++requestNo;visibleCount=24;safeWrite(HIST,[q,...history().filter(x=>x!==q)].slice(0,10));renderHistory();$("query").value=q;$("resultTitle").textContent=title||"検索結果";$("resultCount").textContent="検索中";setStatus("Appleのカタログから楽曲を探しています…");$("results").innerHTML='<div class="empty"><strong>音楽を探しています…</strong>少しだけお待ちください。</div>';try{const params=new URLSearchParams({term:q,country:"JP",media:"music",entity:"song",limit:"200",lang:"ja_jp",explicit:"No"});const data=await jsonp(API+"?"+params.toString());if(thisRequest!==requestNo)return;const items=(data.results||[]).filter(x=>x.wrapperType==="track"||x.kind==="song").map(normalize);current=items;const list=filtered();$("resultTitle").textContent=title||"検索結果";$("resultCount").textContent=list.length+" 曲";setStatus(items.length?(list.length?"検索できました。試聴は曲カードから、配信情報はApple Storeリンクから確認できます。":"検索結果はありますが、現在の絞り込み条件に合う曲はありません。"):"一致する曲がありませんでした。","");render(list,$("results"),"search")}catch(e){if(thisRequest!==requestNo)return;$("resultCount").textContent="取得できません";setStatus("楽曲カタログに接続できませんでした。通信環境を確認して、少し時間をおいて再度お試しください。","error");$("results").innerHTML='<div class="empty"><strong>検索に接続できませんでした。</strong>時間をおいてもう一度お試しください。</div>'}}
+async function search(q,title){q=q.trim();if(!q)return;if(q.length>100){setStatus("検索語句は100文字以内にしてください。","error");return}const thisRequest=++requestNo;visibleCount=24;safeWrite(HIST,[q,...history().filter(x=>x!==q)].slice(0,10));renderHistory();$("query").value=q;$("resultTitle").textContent=title||"検索結果";$("resultCount").textContent="検索中";setStatus("Appleのカタログから楽曲を探しています…");$("results").innerHTML='<div class="empty"><strong>音楽を探しています…</strong>少しだけお待ちください。</div>';try{const params=new URLSearchParams({term:q,country:"JP",media:"music",entity:"song",limit:"200",lang:"ja_jp",explicit:"No"});const data=await jsonp(API+"?"+params.toString());if(thisRequest!==requestNo)return;const items=(data.results||[]).filter(x=>x.wrapperType==="track"||x.kind==="song").map(normalize);current=items;const list=filtered();$("resultTitle").textContent=title||"検索結果";$("resultCount").textContent=list.length+" 曲";setStatus(items.length?(list.length?"検索できました。試聴は曲カードから、配信情報はApple Storeリンクから確認できます。":"検索結果はありますが、現在の絞り込み条件に合う曲はありません。"):"一致する曲がありませんでした。","");render(list,$("results"),"search")}catch(e){if(thisRequest!==requestNo)return;const term=q.toLocaleLowerCase();const local=starterTracks.filter(x=>(x.trackName+" "+x.artistName+" "+x.genre).toLocaleLowerCase().includes(term));current=local.length?local:(q==="J-POP"?starterTracks:[]);const list=filtered();$("resultCount").textContent=list.length+" 曲";setStatus("オンライン楽曲カタログに接続できないため、内蔵曲目データを表示しています。","error");render(list,$("results"),"search")}}
 function runSearch(q,title){search(q,title);$("searchResults").scrollIntoView({behavior:"smooth",block:"start"})}
 async function searchPersonalized(artists){
 const selected=artists.slice(0,4),thisRequest=++requestNo;visibleCount=24;
@@ -405,7 +426,7 @@ $("clearHistory").addEventListener("click",()=>{if(confirm("検索履歴をす�
 $("clearFavorites").addEventListener("click",()=>{if(confirm("お気に入りをすべて削除しますか？")){safeWrite(FAV,[]);renderFavorites();if(current.length)render(filtered(),$("results"),"search")}});
 $("closePlayer").addEventListener("click",()=>{$("audio").pause();$("audio").removeAttribute("src");$("player").classList.remove("show")});
 renderProfile();renderHistory();renderFavorites();
-// Show starter tracks immediately instead of opening to an empty catalogue.
+current=starterTracks; $("resultTitle").textContent="まず聴きたいおすすめ曲"; $("resultCount").textContent=starterTracks.length+" 曲"; render(starterTracks,$("results"),"search");
 search("J-POP","まず聴きたいおすすめ曲");
 })();
 </script>
